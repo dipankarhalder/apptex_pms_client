@@ -1,0 +1,35 @@
+[
+  {
+    "id": "REV-001",
+    "employeeId": "EMP001",
+    "employeeName": "Rahul Sharma",
+    "department": "Production",
+    "reviewCycle": "FY 2025-26",
+    "productivityScore": 85,
+    "reviewer": "Rakesh Verma",
+    "rating": "Exceeds Expectations",
+    "status": "Completed"
+  },
+  {
+    "id": "REV-002",
+    "employeeId": "EMP002",
+    "employeeName": "Priya Patel",
+    "department": "Quality Control",
+    "reviewCycle": "FY 2025-26",
+    "productivityScore": 92,
+    "reviewer": "Meera Deshmukh",
+    "rating": "Outstanding",
+    "status": "Completed"
+  },
+  {
+    "id": "REV-003",
+    "employeeId": "EMP003",
+    "employeeName": "Vikram Singh",
+    "department": "Safety",
+    "reviewCycle": "FY 2025-26",
+    "productivityScore": 78,
+    "reviewer": "Amit Singh",
+    "rating": "Meets Expectations",
+    "status": "Pending"
+  }
+]

@@ -53,6 +53,38 @@ export const useOffboardingStore = create(
         });
       },
 
+      addOffboardingRecord: (newRecord) => {
+        const normalized = {
+          documents: {
+            releaseLetter: { provided: false },
+            experienceLetter: { provided: false },
+          },
+          lastUpdated: new Date().toISOString().split("T")[0],
+          ...newRecord,
+        };
+        set({
+          offboardingList: [...get().offboardingList, normalized],
+        });
+      },
+
+      updateOffboardingRecord: (employeeId, updatedData) => {
+        set({
+          offboardingList: get().offboardingList.map((emp) =>
+            emp.employeeId === employeeId
+              ? {
+                  ...emp,
+                  ...updatedData,
+                  lastUpdated: new Date().toISOString().split("T")[0],
+                }
+              : emp,
+          ),
+          selectedOffboarding:
+            get().selectedOffboarding?.employeeId === employeeId
+              ? { ...get().selectedOffboarding, ...updatedData }
+              : get().selectedOffboarding,
+        });
+      },
+
       deleteOffboardingRecord: (employeeId) => {
         set({
           offboardingList: get().offboardingList.filter(

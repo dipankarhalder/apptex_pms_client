@@ -1,0 +1,35 @@
+[
+  {
+    "id": "MNT-001",
+    "workOrderCode": "WO-MNT-2026-01",
+    "assetName": "Rotary Kiln Unit #2",
+    "plant": "Raipur Plant",
+    "maintenanceType": "Preventive Shutdown",
+    "technician": "Kunal Mehta",
+    "scheduledDate": "2026-03-02",
+    "estimatedCost": 320000,
+    "status": "Scheduled"
+  },
+  {
+    "id": "MNT-002",
+    "workOrderCode": "WO-MNT-2026-02",
+    "assetName": "Bulk Silo Loader Crane",
+    "plant": "Ahmedabad Hub",
+    "maintenanceType": "Corrective Repair",
+    "technician": "Nilesh Patel",
+    "scheduledDate": "2026-02-23",
+    "estimatedCost": 85000,
+    "status": "In Progress"
+  },
+  {
+    "id": "MNT-003",
+    "workOrderCode": "WO-MNT-2026-03",
+    "assetName": "XRF Cement Quality Analyzer",
+    "plant": "Raipur QC Lab",
+    "maintenanceType": "Calibration",
+    "technician": "Priya Patel",
+    "scheduledDate": "2026-02-18",
+    "estimatedCost": 42000,
+    "status": "Completed"
+  }
+]

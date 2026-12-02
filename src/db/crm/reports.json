@@ -5,10 +5,10 @@
     "title": "Total Leads Overview",
     "timePeriod": "Jan 2026",
     "metrics": {
-      "totalLeads": 7,
-      "newLeads": 2,
-      "contactedLeads": 3,
-      "convertedLeads": 4
+      "totalLeads": 13,
+      "newLeads": 3,
+      "contactedLeads": 6,
+      "convertedLeads": 2
     },
     "generatedAt": "2026-02-05",
     "generatedBy": "System"
@@ -19,11 +19,11 @@
     "title": "Sales Pipeline Status",
     "timePeriod": "Jan 2026",
     "metrics": {
-      "new": 2,
-      "qualified": 2,
-      "proposal": 1,
-      "won": 4,
-      "lost": 1
+      "new": 3,
+      "qualified": 4,
+      "proposal": 2,
+      "won": 2,
+      "lost": 2
     },
     "generatedAt": "2026-02-05",
     "generatedBy": "System"

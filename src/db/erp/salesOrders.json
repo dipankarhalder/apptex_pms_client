@@ -1,0 +1,32 @@
+[
+  {
+    "id": "SO-2026-01",
+    "soNumber": "SO-2026-101",
+    "customerName": "Patel Infrastructure Group",
+    "product": "Ordinary Portland Cement (OPC 43)",
+    "quantity": "2,000 MT",
+    "orderValue": 10000000,
+    "deliveryDate": "2026-03-02",
+    "status": "Dispatched"
+  },
+  {
+    "id": "SO-2026-02",
+    "soNumber": "SO-2026-102",
+    "customerName": "Mega Constructions",
+    "product": "PPC Cement (50kg Bags)",
+    "quantity": "1,200 MT",
+    "orderValue": 6120000,
+    "deliveryDate": "2026-03-08",
+    "status": "Confirmed"
+  },
+  {
+    "id": "SO-2026-03",
+    "soNumber": "SO-2026-103",
+    "customerName": "Urban Projects Ltd",
+    "product": "PPC Cement",
+    "quantity": "350 MT",
+    "orderValue": 1680000,
+    "deliveryDate": "2026-02-25",
+    "status": "Delivered"
+  }
+]

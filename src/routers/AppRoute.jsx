@@ -1,8 +1,5 @@
 import { useEffect } from "react";
-import {
-  RouterProvider,
-  createBrowserRouter,
-} from "react-router-dom";
+import { RouterProvider, createBrowserRouter } from "react-router-dom";
 
 import { paths } from "../config/paths";
 import { Rreturn } from "../components/common/Icons";
@@ -17,6 +14,8 @@ import { LoginPage } from "../pages/auth/Login";
 import { RegisterPage } from "../pages/auth/Register";
 
 import { DashboardPage } from "../pages/main/Dashboard";
+import { AdminManagePage } from "../pages/main/system/AdminManagePage";
+import { SYSTEM_CONFIG } from "../pages/main/system/systemConfigs";
 import { ManageCompany } from "../pages/main/company/ManageCompany";
 import { ListCompanies } from "../pages/main/company/ListCompanies";
 import { ManageStatus } from "../pages/main/status/ManageStatus";
@@ -53,12 +52,55 @@ import { HrDashboard } from "../pages/main/hr/HrDashboard";
 import { HrManagePage } from "../pages/main/hr/HrManagePage";
 import { HrListPages } from "../pages/main/hr/HrListPages";
 
+import { INVT_CONFIG } from "../pages/main/invt/invtConfigs";
 import { InvtDashboard } from "../pages/main/invt/InvtDashboard";
+import { InvtManagePage } from "../pages/main/invt/InvtManagePage";
 
 import { ListPipelineNavigate } from "../pages/main/crm/pipeline/ListPipelineNavigate";
 import { ListPipelineTabs } from "../pages/main/crm/pipeline/ListPipelineTabs";
 import { ManageSettings } from "../pages/main/crm/settings/ManageSettings";
 import { ListSettings } from "../pages/main/crm/settings/ListSettings";
+
+const buildConfigRoutes = (configObj, ManageComp, ListComp) =>
+  Object.values(configObj).map(
+    ({
+      path,
+      title,
+      sectionLabel,
+      icon,
+      useStore,
+      createColumns,
+      searchKey,
+      dataKey,
+      itemLabel,
+      fields,
+    }) => ({
+      path,
+      element: (
+        <ManageComp
+          title={title}
+          sectionLabel={sectionLabel}
+          sectionIcon={icon}
+          sectionPath={path}
+        />
+      ),
+      children: [
+        {
+          index: true,
+          element: (
+            <ListComp
+              useStore={useStore}
+              createColumns={createColumns}
+              searchKey={searchKey}
+              dataKey={dataKey}
+              itemLabel={itemLabel}
+              fields={fields}
+            />
+          ),
+        },
+      ],
+    }),
+  );
 
 const router = createBrowserRouter([
   {
@@ -72,14 +114,18 @@ const router = createBrowserRouter([
     ],
   },
 
-  // ADMIN (/:username)
+  // ADMIN & GLOBAL SYSTEM OPTIONS (/:username)
   {
     path: paths.admin,
     element: <AppLayout />,
     handle: { module: "admin" },
     children: [
       { index: true, element: <DashboardPage /> },
-      { path: "analytics", element: <DashboardPage /> },
+      ...buildConfigRoutes(SYSTEM_CONFIG, AdminManagePage, PmsListPages),
+      { path: paths.preferences, element: <PmsPreferencesPage /> },
+      { path: paths.settings, element: <PmsSettingsPage /> },
+      { path: paths.subscription, element: <PmsSubscriptionPage /> },
+      { path: paths.profile, element: <PmsProfilePage /> },
     ],
   },
 
@@ -90,65 +136,12 @@ const router = createBrowserRouter([
     handle: { module: "erp" },
     children: [
       { index: true, element: <ErpDashboard /> },
-      { path: "analytics", element: <ErpDashboard /> },
-
-      {
-        path: paths.products,
-        element: <ManageProduct />,
-        children: [{ index: true, element: <ListProducts /> }],
-      },
-
-      {
-        path: paths.return,
-        element: <ManageReturns />,
-        children: [{ index: true, element: <ListReturns /> }],
-      },
-
       {
         path: paths.status,
         element: <ManageStatus />,
         children: [{ index: true, element: <ListStatuses /> }],
       },
-
-      ...Object.values(ERP_CONFIG).map(
-        ({
-          path,
-          title,
-          sectionLabel,
-          icon,
-          useStore,
-          createColumns,
-          searchKey,
-          dataKey,
-          itemLabel,
-          fields,
-        }) => ({
-          path,
-          element: (
-            <ErpManagePage
-              title={title}
-              sectionLabel={sectionLabel}
-              sectionIcon={icon}
-              sectionPath={path}
-            />
-          ),
-          children: [
-            {
-              index: true,
-              element: (
-                <PmsListPages
-                  useStore={useStore}
-                  createColumns={createColumns}
-                  searchKey={searchKey}
-                  dataKey={dataKey}
-                  itemLabel={itemLabel}
-                  fields={fields}
-                />
-              ),
-            },
-          ],
-        }),
-      ),
+      ...buildConfigRoutes(ERP_CONFIG, ErpManagePage, PmsListPages),
     ],
   },
 
@@ -158,112 +151,24 @@ const router = createBrowserRouter([
     element: <AppLayout />,
     handle: { module: "pms" },
     children: [
-      {
-        index: true,
-        element: <PmsDashboard />,
-      },
-
+      { index: true, element: <PmsDashboard /> },
       {
         path: paths.company,
         element: <ManageCompany />,
         children: [{ index: true, element: <ListCompanies /> }],
       },
-
-      {
-        path: paths.warehouse,
-        element: <ManageWarehouse />,
-        children: [{ index: true, element: <ListWarehouses /> }],
-      },
-
-      ...Object.values(PMS_CONFIG).map(
-        ({
-          path,
-          title,
-          sectionLabel,
-          icon,
-          useStore,
-          createColumns,
-          searchKey,
-          dataKey,
-          itemLabel,
-          fields,
-        }) => ({
-          path,
-          element: (
-            <PmsManagePage
-              title={title}
-              sectionLabel={sectionLabel}
-              sectionIcon={icon}
-              sectionPath={path}
-            />
-          ),
-          children: [
-            {
-              index: true,
-              element: (
-                <PmsListPages
-                  useStore={useStore}
-                  createColumns={createColumns}
-                  searchKey={searchKey}
-                  dataKey={dataKey}
-                  itemLabel={itemLabel}
-                  fields={fields}
-                />
-              ),
-            },
-          ],
-        }),
-      ),
-
-      { path: paths.preferences, element: <PmsPreferencesPage /> },
-      { path: paths.settings, element: <PmsSettingsPage /> },
-      { path: paths.subscription, element: <PmsSubscriptionPage /> },
-      { path: paths.profile, element: <PmsProfilePage /> },
+      ...buildConfigRoutes(PMS_CONFIG, PmsManagePage, PmsListPages),
     ],
   },
 
-  // CMS (/:username/cms)
+  // CMS / CRM (/:username/cms)
   {
     path: paths.cms,
     element: <AppLayout />,
     handle: { module: "cms" },
     children: [
       { index: true, element: <CrmDashboard /> },
-      ...Object.values(CRM_CONFIG).map(
-        ({
-          path,
-          title,
-          sectionLabel,
-          icon,
-          useStore,
-          createColumns,
-          searchKey,
-          dataKey,
-        }) => ({
-          path,
-          element: (
-            <CrmManagePage
-              title={title}
-              sectionLabel={sectionLabel}
-              sectionIcon={icon}
-              sectionPath={path}
-            />
-          ),
-          children: [
-            {
-              index: true,
-              element: (
-                <CrmListPages
-                  useStore={useStore}
-                  createColumns={createColumns}
-                  searchKey={searchKey}
-                  dataKey={dataKey}
-                />
-              ),
-            },
-          ],
-        }),
-      ),
+      ...buildConfigRoutes(CRM_CONFIG, CrmManagePage, CrmListPages),
       {
         path: paths.pipeline,
         element: (
@@ -314,7 +219,22 @@ const router = createBrowserRouter([
     handle: { module: "invt" },
     children: [
       { index: true, element: <InvtDashboard /> },
-      { path: "analytics", element: <InvtDashboard /> },
+      {
+        path: paths.products,
+        element: <ManageProduct />,
+        children: [{ index: true, element: <ListProducts /> }],
+      },
+      {
+        path: paths.warehouse,
+        element: <ManageWarehouse />,
+        children: [{ index: true, element: <ListWarehouses /> }],
+      },
+      {
+        path: paths.return,
+        element: <ManageReturns />,
+        children: [{ index: true, element: <ListReturns /> }],
+      },
+      ...buildConfigRoutes(INVT_CONFIG, InvtManagePage, PmsListPages),
     ],
   },
 
@@ -325,41 +245,7 @@ const router = createBrowserRouter([
     handle: { module: "hr" },
     children: [
       { index: true, element: <HrDashboard /> },
-      ...Object.values(HR_CONFIG).map(
-        ({
-          path,
-          title,
-          sectionLabel,
-          icon,
-          useStore,
-          createColumns,
-          searchKey,
-          dataKey,
-        }) => ({
-          path,
-          element: (
-            <HrManagePage
-              title={title}
-              sectionLabel={sectionLabel}
-              sectionIcon={icon}
-              sectionPath={path}
-            />
-          ),
-          children: [
-            {
-              index: true,
-              element: (
-                <HrListPages
-                  useStore={useStore}
-                  createColumns={createColumns}
-                  searchKey={searchKey}
-                  dataKey={dataKey}
-                />
-              ),
-            },
-          ],
-        }),
-      ),
+      ...buildConfigRoutes(HR_CONFIG, HrManagePage, HrListPages),
     ],
   },
 ]);

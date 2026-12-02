@@ -12,6 +12,7 @@ import {
   Teams,
 } from "../../components/common/Icons";
 import { useAuthStore } from "../../store/authStore";
+import { paths } from "../../config/paths";
 import { fontSize, fontWeight } from "../../styles/mixins";
 
 export const AppMsidebarCover = styled.div`
@@ -231,7 +232,7 @@ export const FSideBar = () => {
         <ul>
           <li>
             <NavLink
-              to={"/"}
+              to={`/${isUsername}/${paths.settings}`}
               className={({ isActive }) => (isActive ? "active" : "")}
             >
               <Settings />
@@ -240,7 +241,7 @@ export const FSideBar = () => {
           </li>
           <li>
             <NavLink
-              to={"/"}
+              to={`/${isUsername}/${paths.profile}`}
               className={({ isActive }) => (isActive ? "active" : "")}
             >
               <User />

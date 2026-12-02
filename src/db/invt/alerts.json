@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ALT-001",
+    "productCode": "RAW-GYP-002",
+    "productName": "Gypsum",
+    "currentStock": 18000,
+    "reorderLevel": 20000,
+    "unit": "Ton",
+    "warehouse": "Bilaspur Bulk Storage Warehouse",
+    "severity": "High",
+    "status": "Open"
+  },
+  {
+    "id": "ALT-002",
+    "productCode": "RAW-FASH-003",
+    "productName": "Fly Ash",
+    "currentStock": 42000,
+    "reorderLevel": 45000,
+    "unit": "Ton",
+    "warehouse": "Raipur Central Distribution Warehouse",
+    "severity": "Medium",
+    "status": "Acknowledged"
+  },
+  {
+    "id": "ALT-003",
+    "productCode": "INT-CLK-004",
+    "productName": "Clinker",
+    "currentStock": 68000,
+    "reorderLevel": 75000,
+    "unit": "Ton",
+    "warehouse": "Ahmedabad Regional Distribution Hub",
+    "severity": "High",
+    "status": "Open"
+  }
+]
