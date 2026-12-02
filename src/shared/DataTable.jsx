@@ -26,13 +26,20 @@ export const AppHeadingInfo = styled.div`
   align-items: center;
   justify-content: space-between;
   margin-bottom: 15px;
+  gap: 12px;
+
+  .app_top_btn_grp {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
 
   h2 {
     ${fontSize("15px")}
     ${fontWeight("500")}
 
     & > span {
-      color: 1px solid ${({ theme }) => theme.colors.gray30};
+      color: ${({ theme }) => theme.colors.gray30};
       margin-left: 10px;
       ${fontSize("12px")}
       ${fontWeight("500")}
@@ -163,11 +170,19 @@ export const AppDataTableMainCover = styled.div`
               display: flex;
               align-items: center;
               border: 0px solid transparent;
-              padding: 10px;
+              padding: 8px;
               cursor: pointer;
               border-radius: 4px;
-              background: $tablehead;
-              transition: 0.5s;
+              background: ${({ theme }) => theme.colors.tablehead};
+              transition: 0.3s;
+
+              &:hover {
+                background: ${({ theme }) => theme.colors.gray90};
+              }
+
+              &.app_table_view_btn {
+                color: ${({ theme }) => theme.colors.gray30};
+              }
 
               &.app_table_edit_btn {
                 color: ${({ theme }) => theme.colors.blue30};
@@ -222,9 +237,6 @@ export const AppFooterSpclInfo = styled.div`
   align-items: center;
 `;
 export const AppGotPage = styled.div`
-  display: flex;
-  gap: 50px;
-  align-items: center;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -320,6 +332,7 @@ export const DataTable = ({
   setSorting,
   pageSize,
   search = "name",
+  headerActions = null,
 }) => {
   const [columnFilters, setColumnFilters] = useState([]);
   const [rowSelection, setRowSelection] = useState({});
@@ -350,7 +363,7 @@ export const DataTable = ({
   const pageSizeOptions = useMemo(() => {
     const totalRows = data.length;
     const STEP = 10;
-    if (totalRows === 0) return [];
+    if (totalRows === 0) return [10];
     const options = [];
     for (let i = STEP; i <= totalRows + STEP; i += STEP) {
       options.push(i);
@@ -372,7 +385,7 @@ export const DataTable = ({
             }
           />
         </AppHeaderSearch>
-        <div className="app_top_btn_grp"></div>
+        <div className="app_top_btn_grp">{headerActions}</div>
       </AppHeadingInfo>
       <AppDataTableInside>
         <AppDataTableMainCover>
@@ -456,7 +469,7 @@ export const DataTable = ({
             <AppFooterPagesCounters>
               <p>
                 Page {table.getState().pagination.pageIndex + 1} of{" "}
-                {table.getPageCount()}
+                {Math.max(1, table.getPageCount())}
               </p>
             </AppFooterPagesCounters>
             <AppPaginationBtnCover>

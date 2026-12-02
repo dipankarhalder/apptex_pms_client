@@ -1,0 +1,57 @@
+[
+  {
+    "id": "SUP-001",
+    "name": "Chhattisgarh Limestone Mines Co.",
+    "code": "SUP-CLM-01",
+    "materialSupplied": "Limestone (High Grade)",
+    "leadTimeDays": 3,
+    "monthlyCapacity": "45,000 Ton",
+    "contactEmail": "supply@cglimestone.in",
+    "phone": "+91-771-4099881",
+    "status": "Active"
+  },
+  {
+    "id": "SUP-002",
+    "name": "Rajasthan Gypsum Extracts Ltd",
+    "code": "SUP-RGE-02",
+    "materialSupplied": "Mineral Gypsum",
+    "leadTimeDays": 5,
+    "monthlyCapacity": "12,000 Ton",
+    "contactEmail": "orders@rajgypsum.com",
+    "phone": "+91-151-2244556",
+    "status": "Active"
+  },
+  {
+    "id": "SUP-003",
+    "name": "Korba Thermal Ash Ventures",
+    "code": "SUP-KTA-03",
+    "materialSupplied": "Dry Fly Ash",
+    "leadTimeDays": 2,
+    "monthlyCapacity": "25,000 Ton",
+    "contactEmail": "logistics@korbaash.in",
+    "phone": "+91-7759-221100",
+    "status": "Active"
+  },
+  {
+    "id": "SUP-004",
+    "name": "Jamshedpur Slag Works",
+    "code": "SUP-JSW-04",
+    "materialSupplied": "Granulated Blast Furnace Slag",
+    "leadTimeDays": 4,
+    "monthlyCapacity": "18,000 Ton",
+    "contactEmail": "dispatch@jamslag.co.in",
+    "phone": "+91-657-2401122",
+    "status": "Active"
+  },
+  {
+    "id": "SUP-005",
+    "name": "Gujarat Polyweave Bags Pvt Ltd",
+    "code": "SUP-GPB-05",
+    "materialSupplied": "50kg HDPE Laminated Bags",
+    "leadTimeDays": 6,
+    "monthlyCapacity": "800,000 Units",
+    "contactEmail": "sales@gujpolyweave.com",
+    "phone": "+91-265-2398877",
+    "status": "Inactive"
+  }
+]

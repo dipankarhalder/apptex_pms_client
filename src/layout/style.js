@@ -79,17 +79,19 @@ export const AppBackgroundSection = styled.div`
 export const AppAuthCover = styled.div`
   display: flex;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
   padding: 0px;
 `;
 
 export const AppMainContextCover = styled.div`
   width: calc(100% - 280px);
+  min-width: 0;
   margin-left: 280px;
   margin-top: 12px;
   display: flex;
   flex-direction: column;
   position: relative;
+  z-index: 2;
 
   & > p {
     ${fontSize("15px")}
@@ -101,6 +103,7 @@ export const AppMainContextCover = styled.div`
 export const AppInsideContentCover = styled.div`
   border-radius: 14px;
   margin-right: 14px;
+  margin-bottom: 14px;
   position: relative;
   min-height: calc(100vh - 60px);
   background: ${({ theme }) => theme.colors.white};

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "RES-RPT-01",
+    "title": "Team Utilization & Shift Allocation Summary",
+    "category": "Utilization",
+    "department": "All Departments",
+    "period": "Feb 2026",
+    "utilizationRate": "92%",
+    "generatedBy": "HR & PMS Ops",
+    "status": "Published"
+  },
+  {
+    "id": "RES-RPT-02",
+    "title": "Monthly Payroll & Overtime Variance",
+    "category": "Payroll",
+    "department": "Production & Logistics",
+    "period": "Feb 2026",
+    "utilizationRate": "88%",
+    "generatedBy": "Finance Desk",
+    "status": "Approved"
+  },
+  {
+    "id": "RES-RPT-03",
+    "title": "Onboarding Turnaround Time Report",
+    "category": "Onboarding",
+    "department": "Engineering & QC",
+    "period": "Q1 2026",
+    "utilizationRate": "95%",
+    "generatedBy": "Talent Ops",
+    "status": "Published"
+  },
+  {
+    "id": "RES-RPT-04",
+    "title": "Shift Attendance & Leave Compliance",
+    "category": "Attendance",
+    "department": "Warehouse Ops",
+    "period": "Feb 2026",
+    "utilizationRate": "94%",
+    "generatedBy": "Plant Admin",
+    "status": "Pending Review"
+  }
+]

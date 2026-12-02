@@ -30,12 +30,15 @@ export const AppLogoCover = styled.div`
 export const AppSidebarMenuItems = styled.div`
   width: 100%;
   padding: 0 15px;
+  flex: 1;
+  min-height: 0;
 
   & > ul {
     display: flex;
     width: 100%;
     gap: 24px;
-    height: calc(100vh - 62px);
+    height: 100%;
+    padding-bottom: 24px;
     overflow: auto;
     flex-direction: column;
 
@@ -120,15 +123,18 @@ export const AppSidebarMenuItems = styled.div`
   }
 `;
 
+const normalizePath = (path = "") => path.replace(/\/+$/, "") || "/";
+
 export const AdminSidebar = ({ menuItems }) => {
   const location = useLocation();
-  const currentPath = location.pathname;
+  const currentPath = normalizePath(location.pathname);
   const gavNavLinkClass = (linkPath, hasChildren = false) => {
+    const normalizedLink = normalizePath(linkPath);
     if (hasChildren) {
-      return currentPath.startsWith(linkPath) ? "activeLink" : "";
+      return currentPath.startsWith(normalizedLink) ? "activeLink" : "";
     }
 
-    return currentPath === linkPath ? "activeLink" : "";
+    return currentPath === normalizedLink ? "activeLink" : "";
   };
 
   return (
@@ -143,9 +149,14 @@ export const AdminSidebar = ({ menuItems }) => {
             {menuItems &&
               menuItems.map((menu) => {
                 const isParentActive =
-                  menu.children?.some((sub) =>
-                    currentPath.startsWith(sub.path),
-                  ) || currentPath === menu.path;
+                  menu.children?.some((sub) => {
+                    const normalizedSub = normalizePath(sub.path);
+                    return (
+                      currentPath === normalizedSub ||
+                      (normalizedSub !== "/" &&
+                        currentPath.startsWith(`${normalizedSub}/`))
+                    );
+                  }) || currentPath === normalizePath(menu.path);
 
                 return (
                   <li key={menu.id}>

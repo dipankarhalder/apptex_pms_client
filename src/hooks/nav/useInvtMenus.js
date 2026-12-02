@@ -3,6 +3,7 @@ import { Dashboard, Anasysis } from "../../components/common/Icons";
 
 export const useInvtMenus = () => {
   const { isUsername } = useAuthStore();
+  const base = `/${isUsername}/invt`;
 
   return [
     {
@@ -13,13 +14,13 @@ export const useInvtMenus = () => {
           id: 1,
           icon: Dashboard,
           label: "Invt Dashboard",
-          path: `/${isUsername}/invt`,
+          path: base,
         },
         {
           id: 2,
           icon: Anasysis,
           label: "Invt Analytics",
-          path: `/${isUsername}/invt`,
+          path: `${base}/analytics`,
         },
       ],
     },

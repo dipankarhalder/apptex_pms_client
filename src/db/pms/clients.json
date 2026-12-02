@@ -1,0 +1,57 @@
+[
+  {
+    "id": "CL-001",
+    "name": "Apex Infra & Developers",
+    "contactPerson": "Arvind Nair",
+    "email": "arvind@apexinfra.in",
+    "phone": "+91-9845099887",
+    "city": "Bengaluru",
+    "activeProjects": 3,
+    "contractValue": 14500000,
+    "status": "Active"
+  },
+  {
+    "id": "CL-002",
+    "name": "Metro Civil Works Pvt Ltd",
+    "contactPerson": "Kavita Iyer",
+    "email": "kavita@metrocivil.co.in",
+    "phone": "+91-9840077889",
+    "city": "Chennai",
+    "activeProjects": 2,
+    "contractValue": 8900000,
+    "status": "Active"
+  },
+  {
+    "id": "CL-003",
+    "name": "Patel Infrastructure Group",
+    "contactPerson": "Suresh Patel",
+    "email": "suresh@patelgroup.com",
+    "phone": "+91-9000044444",
+    "city": "Ahmedabad",
+    "activeProjects": 2,
+    "contractValue": 12000000,
+    "status": "Active"
+  },
+  {
+    "id": "CL-004",
+    "name": "BuildCorp Infrastructure",
+    "contactPerson": "Ravi Kumar",
+    "email": "ravi@buildcorp.com",
+    "phone": "+91-9000011111",
+    "city": "Hyderabad",
+    "activeProjects": 1,
+    "contractValue": 2500000,
+    "status": "Active"
+  },
+  {
+    "id": "CL-005",
+    "name": "Urban Projects Ltd",
+    "contactPerson": "Anita Sharma",
+    "email": "anita@urbanprojects.in",
+    "phone": "+91-9000022222",
+    "city": "Pune",
+    "activeProjects": 1,
+    "contractValue": 1800000,
+    "status": "Inactive"
+  }
+]

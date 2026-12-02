@@ -1,0 +1,42 @@
+[
+  {
+    "id": "SCH-001",
+    "title": "Kiln #2 Planned Preventive Shutdown",
+    "project": "Raipur Plant Maintenance",
+    "owner": "Rakesh Verma",
+    "startDate": "2026-03-02",
+    "endDate": "2026-03-05",
+    "shift": "24x7 Crew",
+    "status": "Scheduled"
+  },
+  {
+    "id": "SCH-002",
+    "title": "OPC 53 Grade Batch Dispatch Window",
+    "project": "Annual OPC Bulk Supply",
+    "owner": "Nilesh Patel",
+    "startDate": "2026-02-23",
+    "endDate": "2026-02-26",
+    "shift": "Morning Shift",
+    "status": "In Progress"
+  },
+  {
+    "id": "SCH-003",
+    "title": "ISO 9001 External Surveillance Audit",
+    "project": "Quality Compliance 2026",
+    "owner": "Priya Patel",
+    "startDate": "2026-03-15",
+    "endDate": "2026-03-17",
+    "shift": "Day Shift",
+    "status": "Scheduled"
+  },
+  {
+    "id": "SCH-004",
+    "title": "Vadodara Conveyor Commissioning",
+    "project": "Vadodara Automation",
+    "owner": "Kunal Mehta",
+    "startDate": "2026-03-08",
+    "endDate": "2026-03-11",
+    "shift": "Day & Evening",
+    "status": "Pending"
+  }
+]

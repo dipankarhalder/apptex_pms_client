@@ -1,0 +1,57 @@
+[
+  {
+    "id": "DL-101",
+    "title": "Annual OPC 53 Grade Bulk Supply",
+    "clientName": "Apex Infra & Developers",
+    "owner": "Rahul Verma",
+    "value": 14500000,
+    "stage": "Closed Won",
+    "probability": 100,
+    "closingDate": "2026-02-15",
+    "status": "Active"
+  },
+  {
+    "id": "DL-102",
+    "title": "Highway Flyover PPC Cement Contract",
+    "clientName": "Metro Civil Works Pvt Ltd",
+    "owner": "Neha Kapoor",
+    "value": 8900000,
+    "stage": "Negotiation",
+    "probability": 75,
+    "closingDate": "2026-03-10",
+    "status": "Active"
+  },
+  {
+    "id": "DL-103",
+    "title": "Industrial Warehouse Flooring Package",
+    "clientName": "Bharat Logistics Solutions",
+    "owner": "Ajay Sharma",
+    "value": 4200000,
+    "stage": "Proposal",
+    "probability": 60,
+    "closingDate": "2026-03-22",
+    "status": "Active"
+  },
+  {
+    "id": "DL-104",
+    "title": "Limestone & Clinker Q2 Procurement",
+    "clientName": "StoneBuild Cement Industries Pvt Ltd",
+    "owner": "Rakesh Verma",
+    "value": 6400000,
+    "stage": "Qualified",
+    "probability": 45,
+    "closingDate": "2026-04-05",
+    "status": "Active"
+  },
+  {
+    "id": "DL-105",
+    "title": "Coastal Port White Cement Supply",
+    "clientName": "Deccan Marine Infra",
+    "owner": "Neha Kapoor",
+    "value": 3100000,
+    "stage": "Closed Lost",
+    "probability": 0,
+    "closingDate": "2026-01-28",
+    "status": "Inactive"
+  }
+]

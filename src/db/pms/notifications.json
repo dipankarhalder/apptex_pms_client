@@ -1,0 +1,38 @@
+[
+  {
+    "id": "NTF-001",
+    "title": "Low Stock Alert: Gypsum Reorder Threshold",
+    "module": "Products",
+    "priority": "High",
+    "recipient": "Procurement Team",
+    "createdAt": "2026-02-21 09:30",
+    "status": "Unread"
+  },
+  {
+    "id": "NTF-002",
+    "title": "Invoice PMS-INV-2026-104 Overdue by 9 Days",
+    "module": "Invoices",
+    "priority": "High",
+    "recipient": "Accounts Receivable",
+    "createdAt": "2026-02-21 08:15",
+    "status": "Unread"
+  },
+  {
+    "id": "NTF-003",
+    "title": "Shipment SHIP-RPR-8845 Delayed in Transit",
+    "module": "Trackings",
+    "priority": "Medium",
+    "recipient": "Logistics Desk",
+    "createdAt": "2026-02-20 17:45",
+    "status": "Read"
+  },
+  {
+    "id": "NTF-004",
+    "title": "New Member Divya Menon Completed Onboarding",
+    "module": "Resources",
+    "priority": "Low",
+    "recipient": "PMS Admin",
+    "createdAt": "2026-02-20 14:10",
+    "status": "Read"
+  }
+]

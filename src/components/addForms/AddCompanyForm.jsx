@@ -1,3 +1,4 @@
+import { useState } from "react";
 import styled from "styled-components";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -6,11 +7,33 @@ import { Dropdown } from "../../shared/Dropdown";
 import { Button } from "../../shared/Button";
 import { useToast } from "../../hooks/elem/useToast";
 import { addCompanySchema } from "../../validation/schema";
-import { useCreateCompany } from "../../hooks/modules/useCompany";
+import { useCompanyStore } from "../../store/companyStore";
+
+export const AppCompanyForm = styled.form`
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+`;
 
 export const AppBtnCoverItems = styled.div`
   display: flex;
   gap: 10px;
+  align-items: center;
+  margin-top: 6px;
+`;
+
+export const AppCancelBtn = styled.button`
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  background: ${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.colors.gray30};
+  cursor: pointer;
+  font-weight: 500;
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.gray100};
+  }
 `;
 
 export const AddCompanyForm = ({ closeBtn }) => {
@@ -22,7 +45,8 @@ export const AddCompanyForm = ({ closeBtn }) => {
   ];
 
   const { showToast } = useToast();
-  const { mutateAsync, isPending } = useCreateCompany();
+  const addCompany = useCompanyStore((state) => state.addCompany);
+  const [isPending, setIsPending] = useState(false);
 
   const {
     register,
@@ -35,29 +59,28 @@ export const AddCompanyForm = ({ closeBtn }) => {
   });
 
   const onSubmit = async (data) => {
+    setIsPending(true);
     try {
-      const res = await mutateAsync(data);
+      await addCompany(data);
       showToast({
         type: "success",
         title: "Successfully company created",
-        description: res.message,
+        description: `${data.name} has been saved to Supabase.`,
       });
       closeBtn();
     } catch (err) {
-      const title = err?.response?.statusText || "Error";
-      const description =
-        err?.response?.data?.message || err?.message || "Something went wrong";
-
       showToast({
         type: "error",
-        title,
-        description: JSON.stringify(description),
+        title: "Error",
+        description: err?.message || "Something went wrong",
       });
+    } finally {
+      setIsPending(false);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate>
+    <AppCompanyForm onSubmit={handleSubmit(onSubmit)} noValidate>
       <Input
         label="Company Name"
         name="name"
@@ -84,13 +107,15 @@ export const AddCompanyForm = ({ closeBtn }) => {
         <Button
           type="submit"
           fullWidth
-          disabled={isSubmitting || !!errors.email}
+          disabled={isSubmitting}
           loading={isPending}
         >
           Create
         </Button>
-        <span onClick={() => closeBtn()}>Cancel</span>
+        <AppCancelBtn type="button" onClick={() => closeBtn()}>
+          Cancel
+        </AppCancelBtn>
       </AppBtnCoverItems>
-    </form>
+    </AppCompanyForm>
   );
 };
