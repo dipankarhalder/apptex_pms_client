@@ -1,0 +1,32 @@
+[
+  {
+    "id": "TRN-NP-01",
+    "title": "Workplace Fire Drill & Emergency Evacuation",
+    "instructor": "Amit Singh (EHS Lead)",
+    "department": "All Departments",
+    "participants": 45,
+    "durationHours": 3,
+    "scheduledDate": "2026-02-25",
+    "status": "Completed"
+  },
+  {
+    "id": "TRN-NP-02",
+    "title": "ERP & Inventory Portal Onboarding",
+    "instructor": "Internal IT Team",
+    "department": "Warehouse Ops",
+    "participants": 16,
+    "durationHours": 4,
+    "scheduledDate": "2026-03-01",
+    "status": "Scheduled"
+  },
+  {
+    "id": "TRN-NP-03",
+    "title": "POSH & Workplace Ethics Refresher",
+    "instructor": "HR Compliance Desk",
+    "department": "All Departments",
+    "participants": 52,
+    "durationHours": 2,
+    "scheduledDate": "2026-03-10",
+    "status": "Pending"
+  }
+]

@@ -39,6 +39,8 @@ const DrawerPanel = styled.aside`
   width: 480px;
   max-width: 100%;
   height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
   background: ${({ theme }) => theme.colors.white};
   box-shadow: -8px 0 30px rgba(0, 0, 0, 0.14);
   display: flex;
@@ -47,6 +49,7 @@ const DrawerPanel = styled.aside`
 `;
 
 const DrawerHeader = styled.div`
+  flex-shrink: 0;
   padding: 20px 24px;
   border-bottom: 1px solid ${({ theme }) => theme.colors.gray90};
   display: flex;
@@ -101,14 +104,31 @@ const CloseBtn = styled.button`
 
 const DrawerBody = styled.div`
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
   padding: 20px 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: ${({ theme }) => theme.colors.gray80};
+    border-radius: 99px;
+  }
 `;
 
 const StatusPill = styled.span`
+  flex-shrink: 0;
   align-self: flex-start;
   display: inline-block;
   padding: 4px 10px;
@@ -125,9 +145,10 @@ const StatusPill = styled.span`
 `;
 
 const DetailList = styled.div`
+  flex-shrink: 0;
   border: 1px solid ${({ theme }) => theme.colors.gray90};
   border-radius: 8px;
-  overflow: hidden;
+  background: ${({ theme }) => theme.colors.white};
 `;
 
 const DetailRow = styled.div`
@@ -173,6 +194,7 @@ const ChipList = styled.div`
 `;
 
 const DrawerFooter = styled.div`
+  flex-shrink: 0;
   padding: 16px 24px;
   border-top: 1px solid ${({ theme }) => theme.colors.gray90};
   display: flex;
@@ -263,6 +285,22 @@ const formatLabel = (key) =>
     .replace(/^./, (c) => c.toUpperCase())
     .trim();
 
+const flattenToText = (obj) => {
+  if (obj === null || obj === undefined) return "";
+  if (typeof obj !== "object") return String(obj);
+  if (Array.isArray(obj)) {
+    return obj.map(flattenToText).filter(Boolean).join(", ");
+  }
+  return Object.entries(obj)
+    .map(([k, v]) => {
+      if (v === null || v === undefined || v === "") return "";
+      if (typeof v === "object") return `${formatLabel(k)}: (${flattenToText(v)})`;
+      return `${formatLabel(k)}: ${v}`;
+    })
+    .filter(Boolean)
+    .join(" • ");
+};
+
 const formatValue = (key, value) => {
   if (value === null || value === undefined || value === "") return "-";
   if (typeof value === "boolean") return value ? "Yes" : "No";
@@ -270,13 +308,7 @@ const formatValue = (key, value) => {
   if (Array.isArray(value)) {
     if (value.length === 0) return "-";
     if (typeof value[0] === "object") {
-      return value
-        .map((entry) =>
-          Object.entries(entry)
-            .map(([k, v]) => `${formatLabel(k)}: ${v}`)
-            .join(", "),
-        )
-        .join(" | ");
+      return value.map((entry) => flattenToText(entry)).join(" | ");
     }
     return (
       <ChipList>
@@ -288,8 +320,8 @@ const formatValue = (key, value) => {
   }
 
   if (typeof value === "object") {
-    const parts = Object.values(value).filter(Boolean);
-    return parts.length > 0 ? parts.join(", ") : "-";
+    const text = flattenToText(value);
+    return text || "-";
   }
 
   if (CURRENCY_KEYS.has(key) && !Number.isNaN(Number(value))) {

@@ -1,305 +1,52 @@
-import styled from "styled-components";
 import { Link } from "react-router-dom";
 import moment from "moment";
 import { PmsPagesWithBreadcrumb } from "./PmsPagesWithBreadcrumb";
 import {
-  VerticalBarChart,
   AreaLineChart,
   PieDonutChart,
   BubbleChart,
+  HorizontalBarChart,
+  RadialGaugeCluster,
 } from "./PmsCharts";
+import {
+  DashboardWrap,
+  ModuleBanner,
+  TwoOneGrid,
+  EqualColGrid,
+  Panel,
+  PanelHeader,
+  SeriesLegend,
+  FeedList,
+  FeedItem,
+  MiniBadge,
+  QuickStatsRow,
+  StatPill,
+  IconBox,
+  formatCompactINR,
+  formatINR,
+} from "./DashboardStyles";
 import {
   Dashboard,
   ProjectManage,
-  Deals,
-  Tasks,
-  Invoice,
-  Clients,
-  Assets,
   Companies,
-  Notify,
+  Clients,
+  Tasks,
 } from "../../../components/common/Icons";
 import { useAuthStore } from "../../../store/authStore";
 import { useCompanyStore } from "../../../store/companyStore";
-import { useWarehouseStore } from "../../../store/warehouseStore";
 import {
+  usePmsProjectStore,
   usePmsDealStore,
   usePmsTaskStore,
   usePmsInvoiceStore,
   usePmsClientStore,
   usePmsAssetStore,
   usePmsTeamStore,
-  usePmsActivityStore,
+  usePmsMilestoneStore,
+  usePmsRiskStore,
   usePmsNotificationStore,
 } from "../../../store/pms/pmsStores";
 import { paths } from "../../../config/paths";
-import { fontSize, fontWeight } from "../../../styles/mixins";
-
-const DashboardWrap = styled.div`
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-`;
-
-const KpiGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-
-  @media (max-width: 1200px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @media (max-width: 640px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const KpiCard = styled.div`
-  background: ${({ theme }) => theme.colors.white};
-  border: 1px solid ${({ theme }) => theme.colors.gray90};
-  border-radius: 10px;
-  padding: 16px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  box-shadow: ${({ theme }) => theme.colors.shadow2};
-
-  .kpi-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    span {
-      ${fontSize("12px")}
-      ${fontWeight("500")}
-      color: ${({ theme }) => theme.colors.gray50};
-    }
-  }
-
-  .kpi-value {
-    ${fontSize("22px")}
-    ${fontWeight("700")}
-    color: ${({ theme }) => theme.colors.heading};
-  }
-
-  .kpi-sub {
-    ${fontSize("11px")}
-    ${fontWeight("500")}
-    color: ${({ theme }) => theme.colors.gray50};
-    display: flex;
-    align-items: center;
-    gap: 6px;
-
-    strong {
-      color: ${({ theme }) => theme.colors.blue30};
-    }
-  }
-`;
-
-const IconBox = styled.div`
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: ${({ $bg }) => $bg};
-  color: ${({ $color }) => $color};
-
-  & > svg {
-    width: 18px;
-    height: 18px;
-
-    & path {
-      stroke: currentColor;
-    }
-  }
-`;
-
-const EqualColGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-
-  @media (max-width: 1080px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const Panel = styled.div`
-  background: ${({ theme }) => theme.colors.white};
-  border: 1px solid ${({ theme }) => theme.colors.gray90};
-  border-radius: 10px;
-  padding: 18px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  box-shadow: ${({ theme }) => theme.colors.shadow2};
-`;
-
-const PanelHeader = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-
-  h3 {
-    ${fontSize("14px")}
-    ${fontWeight("600")}
-    color: ${({ theme }) => theme.colors.heading};
-  }
-
-  a {
-    ${fontSize("12px")}
-    ${fontWeight("500")}
-    color: ${({ theme }) => theme.colors.blue30};
-    text-decoration: underline;
-  }
-`;
-
-const SeriesLegend = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  ${fontSize("11px")}
-  ${fontWeight("500")}
-  color: ${({ theme }) => theme.colors.gray50};
-
-  span {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  i {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-  }
-`;
-
-const FeedList = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-`;
-
-const FeedItem = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: ${({ theme }) => theme.colors.sidebar};
-
-  .feed-main {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-
-    strong {
-      ${fontSize("12px")}
-      ${fontWeight("600")}
-      color: ${({ theme }) => theme.colors.heading};
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    span {
-      ${fontSize("11px")}
-      color: ${({ theme }) => theme.colors.gray50};
-    }
-  }
-`;
-
-const MiniBadge = styled.span`
-  flex-shrink: 0;
-  padding: 3px 8px;
-  border-radius: 5px;
-  ${fontSize("11px")}
-  ${fontWeight("500")}
-  color: ${({ theme, $tone }) =>
-    $tone === "good"
-      ? theme.colors.green30
-      : $tone === "bad"
-        ? theme.colors.red30
-        : $tone === "warn"
-          ? theme.colors.orange40
-          : theme.colors.blue30};
-  background: ${({ theme, $tone }) =>
-    $tone === "good"
-      ? theme.colors.green100
-      : $tone === "bad"
-        ? theme.colors.red100
-        : $tone === "warn"
-          ? theme.colors.orange100
-          : theme.colors.blue100};
-`;
-
-const QuickStatsRow = styled.div`
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-
-  @media (max-width: 768px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-`;
-
-const StatPill = styled(Link)`
-  padding: 12px 14px;
-  border-radius: 8px;
-  border: 1px solid ${({ theme }) => theme.colors.gray90};
-  background: ${({ theme }) => theme.colors.white};
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  transition: border-color 0.2s ease;
-
-  &:hover {
-    border-color: ${({ theme }) => theme.colors.blue40};
-  }
-
-  .stat-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-
-    strong {
-      ${fontSize("15px")}
-      ${fontWeight("700")}
-      color: ${({ theme }) => theme.colors.heading};
-    }
-
-    span {
-      ${fontSize("11px")}
-      color: ${({ theme }) => theme.colors.gray50};
-    }
-  }
-`;
-
-const formatINR = (amount = 0) =>
-  `₹ ${Number(amount).toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
-
-const formatCompactINR = (amount = 0) => {
-  const num = Number(amount || 0);
-  if (num >= 10000000) return `₹${(num / 10000000).toFixed(1)}Cr`;
-  if (num >= 100000) return `₹${(num / 100000).toFixed(0)}L`;
-  if (num >= 1000) return `₹${(num / 1000).toFixed(0)}K`;
-  return `₹${num}`;
-};
-
-const formatCompactUnits = (val = 0) => {
-  const num = Number(val || 0);
-  if (num >= 1000) return `${(num / 1000).toFixed(0)}k`;
-  return String(num);
-};
 
 const STAGE_COLOR = {
   "Closed Won": "#078029",
@@ -309,67 +56,58 @@ const STAGE_COLOR = {
   "Closed Lost": "#cc2b2f",
 };
 
-const ASSET_PALETTE = ["#0d59c3", "#078029", "#8a38ba", "#e95409", "#0f7a82"];
-
 export const PmsDashboard = () => {
   const { isUsername } = useAuthStore();
   const base = `/${isUsername}/pms`;
 
   const companyInfo = useCompanyStore((s) => s.companyInfo);
-  const warehouseList = useWarehouseStore((s) => s.warehouseList);
+  const projects = usePmsProjectStore((s) => s.items);
   const deals = usePmsDealStore((s) => s.items);
   const tasks = usePmsTaskStore((s) => s.items);
   const invoices = usePmsInvoiceStore((s) => s.items);
   const clients = usePmsClientStore((s) => s.items);
   const assets = usePmsAssetStore((s) => s.items);
   const teams = usePmsTeamStore((s) => s.items);
-  const activities = usePmsActivityStore((s) => s.items);
+  const milestones = usePmsMilestoneStore((s) => s.items);
+  const risks = usePmsRiskStore((s) => s.items);
   const notifications = usePmsNotificationStore((s) => s.items);
 
-  // Deal KPIs & Bar chart
-  const totalDealValue = deals.reduce((sum, d) => sum + Number(d.value || 0), 0);
-  const wonDeals = deals.filter((d) => d.stage === "Closed Won");
-  const wonRate = deals.length
-    ? Math.round((wonDeals.length / deals.length) * 100)
-    : 0;
-
-  const dealBarData = [
-    { stage: "Closed Won", shortLabel: "Won" },
-    { stage: "Negotiation", shortLabel: "Negotiation" },
-    { stage: "Proposal", shortLabel: "Proposal" },
-    { stage: "Qualified", shortLabel: "Qualified" },
-    { stage: "Closed Lost", shortLabel: "Lost" },
-  ].map((s) => {
-    const matching = deals.filter((d) => d.stage === s.stage);
-    const value = matching.reduce((sum, d) => sum + Number(d.value || 0), 0);
-    return {
-      label: s.stage,
-      shortLabel: s.shortLabel,
-      value,
-      extra: `${matching.length} deal${matching.length === 1 ? "" : "s"}`,
-      color: STAGE_COLOR[s.stage],
-    };
-  });
-
-  // Bubble chart (Probability vs Deal Value)
-  const dealBubbles = deals.map((d) => ({
-    id: d.id,
-    label: `${d.title} (${d.clientName})`,
-    shortLabel: d.id,
-    x: Number(d.probability ?? (d.stage === "Closed Won" ? 100 : 50)),
-    y: Number(d.value || 0),
-    size: Number(d.value || 0),
-    color: STAGE_COLOR[d.stage] || "#0d71ec",
-  }));
-
-  // Invoice KPIs & Area/Line trend
+  const totalBudget = projects.reduce((s, p) => s + Number(p.budget || 0), 0);
   const totalInvoiced = invoices.reduce((s, inv) => s + Number(inv.amount || 0), 0);
   const paidAmount = invoices
     .filter((i) => i.status === "Paid")
     .reduce((s, i) => s + Number(i.amount || 0), 0);
-  const overdueAmount = invoices
-    .filter((i) => i.status === "Overdue")
-    .reduce((s, i) => s + Number(i.amount || 0), 0);
+
+  const completedTasks = tasks.filter((t) => t.status === "Completed").length;
+  const inProgressTasks = tasks.filter((t) => t.status === "In Progress").length;
+  const todoTasks = tasks.filter((t) => t.status === "To Do").length;
+  const pendingTasks = tasks.filter((t) => t.status === "Pending").length;
+  const taskPct = tasks.length
+    ? Math.round((completedTasks / tasks.length) * 100)
+    : 0;
+
+  const achievedMilestones = milestones.filter(
+    (m) => m.status === "Achieved" || m.status === "Completed",
+  ).length;
+  const milestonePct = milestones.length
+    ? Math.round((achievedMilestones / milestones.length) * 100)
+    : 0;
+  const mitigatedRisks = risks.filter(
+    (r) => r.status === "Mitigated" || r.status === "Resolved",
+  ).length;
+  const riskMitigationPct = risks.length
+    ? Math.round((mitigatedRisks / risks.length) * 100)
+    : 0;
+  const invoiceCollectedPct = totalInvoiced
+    ? Math.round((paidAmount / totalInvoiced) * 100)
+    : 0;
+
+  const taskSlices = [
+    { label: "Completed", value: completedTasks, color: "#078029" },
+    { label: "In Progress", value: inProgressTasks, color: "#0d59c3" },
+    { label: "To Do", value: todoTasks, color: "#8a38ba" },
+    { label: "Pending", value: pendingTasks, color: "#e95409" },
+  ];
 
   const monthBuckets = new Map();
   [...invoices, ...deals].forEach((entry) => {
@@ -387,9 +125,7 @@ export const PmsDashboard = () => {
     };
     if (entry.invoiceNumber) {
       current.primary += Number(entry.amount || 0);
-      if (entry.status === "Paid") {
-        current.secondary += Number(entry.amount || 0);
-      }
+      if (entry.status === "Paid") current.secondary += Number(entry.amount || 0);
     } else if (entry.stage === "Closed Won") {
       current.secondary += Number(entry.value || 0) * 0.25;
       current.primary += Number(entry.value || 0) * 0.35;
@@ -403,109 +139,59 @@ export const PmsDashboard = () => {
     a.key.localeCompare(b.key),
   );
 
-  // Task Donut chart
-  const completedTasks = tasks.filter((t) => t.status === "Completed").length;
-  const inProgressTasks = tasks.filter((t) => t.status === "In Progress").length;
-  const todoTasks = tasks.filter((t) => t.status === "To Do").length;
-  const pendingTasks = tasks.filter((t) => t.status === "Pending").length;
-  const taskCompletionPct = tasks.length
-    ? Math.round((completedTasks / tasks.length) * 100)
-    : 0;
-
-  const taskSlices = [
-    { label: "Completed", value: completedTasks, color: "#078029" },
-    { label: "In Progress", value: inProgressTasks, color: "#0d59c3" },
-    { label: "To Do", value: todoTasks, color: "#8a38ba" },
-    { label: "Pending", value: pendingTasks, color: "#e95409" },
-  ];
-
-  // Asset Pie chart
-  const totalAssetValue = assets.reduce(
-    (sum, a) => sum + Number(a.purchaseValue || 0),
-    0,
-  );
-  const assetSlices = assets.map((asset, idx) => ({
-    label: asset.category,
-    value: Number(asset.purchaseValue || 0),
-    color: ASSET_PALETTE[idx % ASSET_PALETTE.length],
+  const projectBars = projects.slice(0, 5).map((prj, idx) => ({
+    label: prj.name,
+    value: Number(prj.budget || 0),
+    extra: `${prj.progress ?? 50}% done`,
+    color: ["#1e293b", "#0d59c3", "#078029", "#8a38ba", "#e95409"][idx % 5],
   }));
 
-  // Warehouse Bar chart
-  const warehouseBarData = warehouseList.slice(0, 6).map((wh) => ({
-    label: wh.name,
-    shortLabel: wh.code.replace(/^WH-/, ""),
-    value: Number(wh.capacity || 0),
-    extra: wh.status,
-    color: wh.status === "Active" ? "#0d71ec" : "#949494",
+  const dealBubbles = deals.map((d) => ({
+    id: d.id,
+    label: `${d.title} (${d.clientName})`,
+    shortLabel: d.id,
+    x: Number(d.probability ?? (d.stage === "Closed Won" ? 100 : 50)),
+    y: Number(d.value || 0),
+    size: Number(d.value || 0),
+    color: STAGE_COLOR[d.stage] || "#0d71ec",
   }));
 
   const breadcrumbs = [
-    { label: "Dashboard", icon: <Dashboard />, to: `/${isUsername}` },
+    { label: "Overview", icon: <Dashboard />, to: `/${isUsername}` },
     { label: "PMS", icon: <ProjectManage />, to: base },
   ];
 
   return (
     <PmsPagesWithBreadcrumb
-      title="PMS Overview & Analytics"
+      title="PMS Executive Project Cockpit"
       breadcrumbs={breadcrumbs}
     >
       <DashboardWrap>
-        <KpiGrid>
-          <KpiCard>
-            <div className="kpi-top">
-              <span>Deals Pipeline Value</span>
-              <IconBox $bg="#c7ebff" $color="#0d59c3">
-                <Deals />
-              </IconBox>
+        <ModuleBanner $gradient="linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%)">
+          <div className="banner-copy">
+            <span>Project Management System</span>
+            <h2>Portfolio Execution, Milestones & Financials</h2>
+            <p>
+              {projects.length} active initiatives • {tasks.length} tracked
+              tasks • {milestones.length} delivery milestones • {risks.length}{" "}
+              risks logged
+            </p>
+          </div>
+          <div className="banner-metrics">
+            <div className="banner-stat">
+              <strong>{formatCompactINR(totalBudget)}</strong>
+              <small>Portfolio Budget</small>
             </div>
-            <div className="kpi-value">{formatCompactINR(totalDealValue)}</div>
-            <div className="kpi-sub">
-              <strong>{deals.length} deals</strong> • {wonRate}% win rate
+            <div className="banner-stat">
+              <strong>{formatCompactINR(totalInvoiced)}</strong>
+              <small>Total Invoiced</small>
             </div>
-          </KpiCard>
-
-          <KpiCard>
-            <div className="kpi-top">
-              <span>Total Invoiced</span>
-              <IconBox $bg="#d8ffda" $color="#078029">
-                <Invoice />
-              </IconBox>
+            <div className="banner-stat">
+              <strong>{assets.length}</strong>
+              <small>Managed Assets</small>
             </div>
-            <div className="kpi-value">{formatCompactINR(totalInvoiced)}</div>
-            <div className="kpi-sub">
-              <strong>{formatCompactINR(paidAmount)}</strong> collected •{" "}
-              {formatCompactINR(overdueAmount)} overdue
-            </div>
-          </KpiCard>
-
-          <KpiCard>
-            <div className="kpi-top">
-              <span>Project Tasks</span>
-              <IconBox $bg="#f8dbff" $color="#651c95">
-                <Tasks />
-              </IconBox>
-            </div>
-            <div className="kpi-value">{tasks.length} Tasks</div>
-            <div className="kpi-sub">
-              <strong>{taskCompletionPct}% completed</strong> • {inProgressTasks}{" "}
-              in progress
-            </div>
-          </KpiCard>
-
-          <KpiCard>
-            <div className="kpi-top">
-              <span>Managed Asset Value</span>
-              <IconBox $bg="#ffe1c7" $color="#c54505">
-                <Assets />
-              </IconBox>
-            </div>
-            <div className="kpi-value">{formatCompactINR(totalAssetValue)}</div>
-            <div className="kpi-sub">
-              <strong>{assets.length} assets</strong> across{" "}
-              {warehouseList.length} warehouses
-            </div>
-          </KpiCard>
-        </KpiGrid>
+          </div>
+        </ModuleBanner>
 
         <QuickStatsRow>
           <StatPill to={`${base}/${paths.company}`}>
@@ -538,9 +224,9 @@ export const PmsDashboard = () => {
             </div>
           </StatPill>
 
-          <StatPill to={`${base}/${paths.notifications}`}>
-            <IconBox $bg="#ffc5c4" $color="#a1151e">
-              <Notify />
+          <StatPill to={`${base}/${paths.tasks}`}>
+            <IconBox $bg="#ffe1c7" $color="#c54505">
+              <Tasks />
             </IconBox>
             <div className="stat-text">
               <strong>
@@ -551,21 +237,10 @@ export const PmsDashboard = () => {
           </StatPill>
         </QuickStatsRow>
 
-        <EqualColGrid>
+        <TwoOneGrid>
           <Panel>
             <PanelHeader>
-              <h3>Deal Pipeline by Stage (Bar Chart)</h3>
-              <Link to={`${base}/${paths.deals}`}>View all deals</Link>
-            </PanelHeader>
-            <VerticalBarChart
-              data={dealBarData}
-              formatValue={formatCompactINR}
-            />
-          </Panel>
-
-          <Panel>
-            <PanelHeader>
-              <h3>Revenue & Pipeline Trend (Area / Line Chart)</h3>
+              <h3>Projected vs Collected Revenue Trend (Area Chart)</h3>
               <SeriesLegend>
                 <span>
                   <i style={{ background: "#0d71ec" }} /> Projected
@@ -582,40 +257,72 @@ export const PmsDashboard = () => {
               formatValue={formatCompactINR}
             />
           </Panel>
-        </EqualColGrid>
 
-        <EqualColGrid>
           <Panel>
             <PanelHeader>
-              <h3>Task Distribution (Donut Chart)</h3>
+              <h3>Task Distribution</h3>
               <Link to={`${base}/${paths.tasks}`}>Manage tasks</Link>
             </PanelHeader>
             <PieDonutChart
               slices={taskSlices}
               variant="donut"
               centerValue={tasks.length}
-              centerLabel="Total Tasks"
+              centerLabel="Tasks"
             />
           </Panel>
+        </TwoOneGrid>
 
-          <Panel>
-            <PanelHeader>
-              <h3>Asset Value by Category (Pie Chart)</h3>
-              <Link to={`${base}/${paths.assets}`}>Manage assets</Link>
-            </PanelHeader>
-            <PieDonutChart
-              slices={assetSlices}
-              variant="pie"
-              formatCount={formatCompactINR}
-            />
-          </Panel>
-        </EqualColGrid>
+        <Panel>
+          <PanelHeader>
+            <h3>Delivery Health & Financial Gauges</h3>
+            <Link to={`${base}/${paths.milestones}`}>View milestones</Link>
+          </PanelHeader>
+          <RadialGaugeCluster
+            gauges={[
+              {
+                label: "Tasks Done",
+                percent: taskPct,
+                sub: `${completedTasks}/${tasks.length} tasks`,
+                color: "#078029",
+              },
+              {
+                label: "Milestones Hit",
+                percent: milestonePct,
+                sub: `${achievedMilestones}/${milestones.length} achieved`,
+                color: "#0d59c3",
+              },
+              {
+                label: "Cash Collected",
+                percent: invoiceCollectedPct,
+                sub: formatCompactINR(paidAmount),
+                color: "#8a38ba",
+              },
+              {
+                label: "Risks Mitigated",
+                percent: riskMitigationPct,
+                sub: `${mitigatedRisks}/${risks.length} resolved`,
+                color: "#e95409",
+              },
+            ]}
+          />
+        </Panel>
 
         <EqualColGrid>
           <Panel>
             <PanelHeader>
-              <h3>Deal Value vs Win Probability (Bubble Chart)</h3>
-              <Link to={`${base}/${paths.deals}`}>Inspect deals</Link>
+              <h3>Project Budgets & Progress (Horizontal Bar)</h3>
+              <Link to={`${base}/${paths.projects}`}>All projects</Link>
+            </PanelHeader>
+            <HorizontalBarChart
+              data={projectBars}
+              formatValue={formatCompactINR}
+            />
+          </Panel>
+
+          <Panel>
+            <PanelHeader>
+              <h3>Deal Size vs Win Probability (Bubble Chart)</h3>
+              <Link to={`/${isUsername}/cms/${paths.deals}`}>Inspect deals</Link>
             </PanelHeader>
             <BubbleChart
               points={dealBubbles}
@@ -623,27 +330,53 @@ export const PmsDashboard = () => {
               formatY={formatCompactINR}
             />
           </Panel>
+        </EqualColGrid>
+
+        <EqualColGrid>
+          <Panel>
+            <PanelHeader>
+              <h3>Upcoming Milestones & Deliverables</h3>
+              <Link to={`${base}/${paths.milestones}`}>View all</Link>
+            </PanelHeader>
+            <FeedList>
+              {milestones.slice(0, 4).map((m) => (
+                <FeedItem key={m.id}>
+                  <div className="feed-main">
+                    <strong>{m.title}</strong>
+                    <span>
+                      {m.project} • Target {m.targetDate} • {m.completion}
+                    </span>
+                  </div>
+                  <MiniBadge $tone={m.status === "Achieved" ? "good" : "info"}>
+                    {m.status}
+                  </MiniBadge>
+                </FeedItem>
+              ))}
+            </FeedList>
+          </Panel>
 
           <Panel>
             <PanelHeader>
-              <h3>Warehouse Capacity Overview (Bar Chart)</h3>
-              <Link to={`${base}/${paths.warehouse}`}>View warehouses</Link>
+              <h3>Risk & Issue Log + Invoices</h3>
+              <Link to={`${base}/${paths.risks}`}>Manage risks</Link>
             </PanelHeader>
-            <VerticalBarChart
-              data={warehouseBarData}
-              formatValue={formatCompactUnits}
-            />
-          </Panel>
-        </EqualColGrid>
-
-        <Panel>
-          <PanelHeader>
-            <h3>Recent Invoices & Operational Activities</h3>
-            <Link to={`${base}/${paths.invoices}`}>View invoices</Link>
-          </PanelHeader>
-          <EqualColGrid>
             <FeedList>
-              {invoices.slice(0, 3).map((inv) => (
+              {risks.slice(0, 2).map((r) => (
+                <FeedItem key={r.id}>
+                  <div className="feed-main">
+                    <strong>
+                      {r.issueCode} — {r.title}
+                    </strong>
+                    <span>
+                      {r.project} • {r.severity} severity • {r.owner}
+                    </span>
+                  </div>
+                  <MiniBadge $tone={r.status === "Mitigated" ? "good" : "bad"}>
+                    {r.status}
+                  </MiniBadge>
+                </FeedItem>
+              ))}
+              {invoices.slice(0, 2).map((inv) => (
                 <FeedItem key={inv.id}>
                   <div className="feed-main">
                     <strong>
@@ -653,40 +386,14 @@ export const PmsDashboard = () => {
                       {formatINR(inv.amount)} • Due {inv.dueDate}
                     </span>
                   </div>
-                  <MiniBadge
-                    $tone={
-                      inv.status === "Paid"
-                        ? "good"
-                        : inv.status === "Overdue"
-                          ? "bad"
-                          : "warn"
-                    }
-                  >
+                  <MiniBadge $tone={inv.status === "Paid" ? "good" : "warn"}>
                     {inv.status}
                   </MiniBadge>
                 </FeedItem>
               ))}
             </FeedList>
-
-            <FeedList>
-              {activities.slice(0, 3).map((act) => (
-                <FeedItem key={act.id}>
-                  <div className="feed-main">
-                    <strong>{act.title}</strong>
-                    <span>
-                      {act.type} • {act.assignedTo} • {act.scheduledDate}
-                    </span>
-                  </div>
-                  <MiniBadge
-                    $tone={act.status === "Completed" ? "good" : "info"}
-                  >
-                    {act.status}
-                  </MiniBadge>
-                </FeedItem>
-              ))}
-            </FeedList>
-          </EqualColGrid>
-        </Panel>
+          </Panel>
+        </EqualColGrid>
       </DashboardWrap>
     </PmsPagesWithBreadcrumb>
   );

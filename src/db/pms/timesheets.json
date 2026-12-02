@@ -1,0 +1,42 @@
+[
+  {
+    "id": "TMS-001",
+    "memberName": "Rakesh Verma",
+    "project": "Raipur Plant Expansion",
+    "taskTitle": "Calibrate Kiln #2 Thermal Sensors",
+    "logDate": "2026-02-20",
+    "hoursLogged": 8,
+    "billable": "Yes",
+    "status": "Approved"
+  },
+  {
+    "id": "TMS-002",
+    "memberName": "Kunal Mehta",
+    "project": "Vadodara Automation",
+    "taskTitle": "Upgrade Bagging Line Conveyor Belt",
+    "logDate": "2026-02-20",
+    "hoursLogged": 7.5,
+    "billable": "Yes",
+    "status": "Submitted"
+  },
+  {
+    "id": "TMS-003",
+    "memberName": "Priya Patel",
+    "project": "Quality Compliance 2026",
+    "taskTitle": "Approve Q1 Limestone Batch QC Report",
+    "logDate": "2026-02-19",
+    "hoursLogged": 6,
+    "billable": "Yes",
+    "status": "Approved"
+  },
+  {
+    "id": "TMS-004",
+    "memberName": "Amit Singh",
+    "project": "ISO 45001 Audit",
+    "taskTitle": "Safety Audit for Silo Storage Zone",
+    "logDate": "2026-02-18",
+    "hoursLogged": 5,
+    "billable": "No",
+    "status": "Pending"
+  }
+]

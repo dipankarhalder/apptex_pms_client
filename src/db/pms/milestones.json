@@ -1,0 +1,32 @@
+[
+  {
+    "id": "MLS-001",
+    "title": "Kiln #2 Refractory Lining Complete",
+    "project": "Raipur Plant Expansion",
+    "owner": "Rakesh Verma",
+    "targetDate": "2026-02-28",
+    "invoiceLinked": "PMS-INV-2026-101",
+    "completion": "100%",
+    "status": "Achieved"
+  },
+  {
+    "id": "MLS-002",
+    "title": "Conveyor PLC Commissioning Sign-Off",
+    "project": "Vadodara Automation",
+    "owner": "Kunal Mehta",
+    "targetDate": "2026-03-15",
+    "invoiceLinked": "PMS-INV-2026-102",
+    "completion": "60%",
+    "status": "In Progress"
+  },
+  {
+    "id": "MLS-003",
+    "title": "ISO 45001 External Audit Clearance",
+    "project": "ISO 45001 Audit",
+    "owner": "Amit Singh",
+    "targetDate": "2026-02-18",
+    "invoiceLinked": "PMS-INV-2026-103",
+    "completion": "100%",
+    "status": "Achieved"
+  }
+]

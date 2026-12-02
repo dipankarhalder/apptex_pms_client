@@ -1,0 +1,42 @@
+[
+  {
+    "id": "USR-001",
+    "name": "Dipankar Halder",
+    "email": "dipankar@apptex.com",
+    "role": "Super Admin",
+    "modulesAccess": "All Modules",
+    "department": "Management",
+    "lastLogin": "2026-02-22 10:15",
+    "status": "Active"
+  },
+  {
+    "id": "USR-002",
+    "name": "Priya Patel",
+    "email": "priya.patel@stonebuildcement.com",
+    "role": "QC & ERP Manager",
+    "modulesAccess": "ERP, Inventory",
+    "department": "Quality Control",
+    "lastLogin": "2026-02-22 09:40",
+    "status": "Active"
+  },
+  {
+    "id": "USR-003",
+    "name": "Rakesh Verma",
+    "email": "rakesh.verma@stonebuildcement.com",
+    "role": "Plant & PMS Lead",
+    "modulesAccess": "PMS, Inventory",
+    "department": "Operations",
+    "lastLogin": "2026-02-21 18:20",
+    "status": "Active"
+  },
+  {
+    "id": "USR-004",
+    "name": "Neha Kapoor",
+    "email": "neha.kapoor@apptex.com",
+    "role": "CRM Sales Lead",
+    "modulesAccess": "CRM",
+    "department": "Sales",
+    "lastLogin": "2026-02-21 16:05",
+    "status": "Inactive"
+  }
+]

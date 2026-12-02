@@ -1,0 +1,35 @@
+[
+  {
+    "id": "DOC-001",
+    "docCode": "DOC-RPR-26-01",
+    "title": "Raipur Kiln #2 Engineering Blueprints.pdf",
+    "project": "Raipur Plant Expansion",
+    "category": "Blueprint",
+    "uploadedBy": "Rakesh Verma",
+    "uploadedAt": "2026-02-14",
+    "fileSize": "4.8 MB",
+    "status": "Approved"
+  },
+  {
+    "id": "DOC-002",
+    "docCode": "DOC-ISO-26-02",
+    "title": "ISO 45001 Safety Compliance Certificate.pdf",
+    "project": "ISO 45001 Audit",
+    "category": "Compliance",
+    "uploadedBy": "Amit Singh",
+    "uploadedAt": "2026-02-18",
+    "fileSize": "1.2 MB",
+    "status": "Approved"
+  },
+  {
+    "id": "DOC-003",
+    "docCode": "DOC-VAD-26-03",
+    "title": "Vadodara Automation Vendor Scope v2.docx",
+    "project": "Vadodara Automation",
+    "category": "Contract",
+    "uploadedBy": "Kunal Mehta",
+    "uploadedAt": "2026-02-21",
+    "fileSize": "920 KB",
+    "status": "Pending Review"
+  }
+]

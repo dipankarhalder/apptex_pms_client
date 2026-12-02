@@ -1,0 +1,38 @@
+[
+  {
+    "id": "RSK-001",
+    "issueCode": "ISS-RPR-01",
+    "title": "Gypsum Moisture Above 2.5% Threshold",
+    "project": "Quality Compliance 2026",
+    "category": "Quality Risk",
+    "severity": "High",
+    "owner": "Priya Patel",
+    "mitigationPlan": "Dry batch in rotary dryer before grinding",
+    "loggedDate": "2026-02-20",
+    "status": "Open"
+  },
+  {
+    "id": "RSK-002",
+    "issueCode": "ISS-VAD-02",
+    "title": "Conveyor Drive Motor Delivery Delay",
+    "project": "Vadodara Automation",
+    "category": "Supply Delay",
+    "severity": "Medium",
+    "owner": "Kunal Mehta",
+    "mitigationPlan": "Use standby motor from Ahmedabad Hub",
+    "loggedDate": "2026-02-19",
+    "status": "Mitigated"
+  },
+  {
+    "id": "RSK-003",
+    "issueCode": "ISS-ISO-03",
+    "title": "Dust Collector Filter Replacement Pending",
+    "project": "ISO 45001 Audit",
+    "category": "Safety & EHS",
+    "severity": "Low",
+    "owner": "Amit Singh",
+    "mitigationPlan": "Scheduled during weekend shutdown",
+    "loggedDate": "2026-02-15",
+    "status": "Closed"
+  }
+]

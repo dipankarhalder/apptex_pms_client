@@ -90,6 +90,7 @@ export const AppDataTableMainCover = styled.div`
 
   table {
     width: 100%;
+    border-collapse: collapse;
 
     thead {
       background: ${({ theme }) => theme.colors.tablehead};
@@ -98,8 +99,9 @@ export const AppDataTableMainCover = styled.div`
         border-bottom: 1px solid ${({ theme }) => theme.colors.gray80};
 
         th {
-          padding: 0.4rem 1rem;
+          padding: 0.55rem 0.9rem;
           text-align: left;
+          white-space: nowrap;
           ${fontSize("11px")}
           ${fontWeight("500")}
           color: ${({ theme }) => theme.colors.gray50};
@@ -109,16 +111,22 @@ export const AppDataTableMainCover = styled.div`
           }
 
           .app_sort_header {
-            display: flex;
+            display: inline-flex;
             width: auto;
             cursor: pointer;
             align-items: center;
+            white-space: nowrap;
             gap: 5px;
 
             & > svg {
               width: 14px;
               height: 14px;
+              flex-shrink: 0;
             }
+          }
+
+          &:first-child {
+            width: 38px;
           }
 
           &:last-child {
@@ -134,9 +142,30 @@ export const AppDataTableMainCover = styled.div`
 
         td {
           text-align: left;
-          padding: 0.24rem 1rem;
+          padding: 0.45rem 0.9rem;
+          white-space: nowrap;
+          max-width: 230px;
+          overflow: hidden;
+          text-overflow: ellipsis;
           ${fontSize("12px")}
           ${fontWeight("500")}
+
+          & > p,
+          & > span,
+          & > div {
+            white-space: nowrap;
+          }
+
+          &:first-child {
+            width: 38px;
+            max-width: 38px;
+            overflow: visible;
+          }
+
+          &:last-child {
+            max-width: none;
+            overflow: visible;
+          }
 
           a {
             color: ${({ theme }) => theme.colors.blue30};

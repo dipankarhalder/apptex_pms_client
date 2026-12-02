@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styled from "styled-components";
-import { PmsManagePage } from "./PmsManagePage";
+import { AdminManagePage } from "../system/AdminManagePage";
 import {
   Configr,
   Settings,
@@ -103,7 +103,7 @@ export const PmsPreferencesPage = () => {
   const [compactTable, setCompactTable] = useState(true);
 
   return (
-    <PmsManagePage
+    <AdminManagePage
       title="System Preferences"
       sectionLabel="Preferences"
       sectionIcon={<Configr />}
@@ -156,7 +156,7 @@ export const PmsPreferencesPage = () => {
           </FormStack>
         </Card>
       </SystemPageBody>
-    </PmsManagePage>
+    </AdminManagePage>
   );
 };
 
@@ -167,8 +167,8 @@ export const PmsSettingsPage = () => {
   const [emailNotifications, setEmailNotifications] = useState(true);
 
   return (
-    <PmsManagePage
-      title="PMS Settings"
+    <AdminManagePage
+      title="Workspace Settings"
       sectionLabel="Settings"
       sectionIcon={<Settings />}
       sectionPath={paths.settings}
@@ -213,7 +213,7 @@ export const PmsSettingsPage = () => {
           </FormStack>
         </Card>
       </SystemPageBody>
-    </PmsManagePage>
+    </AdminManagePage>
   );
 };
 
@@ -221,7 +221,7 @@ export const PmsSubscriptionPage = () => {
   const { showToast } = useToast();
 
   return (
-    <PmsManagePage
+    <AdminManagePage
       title="Subscription & Billing Plan"
       sectionLabel="Subscription"
       sectionIcon={<Subscription />}
@@ -263,7 +263,7 @@ export const PmsSubscriptionPage = () => {
           </Card>
         </CardsGrid>
       </SystemPageBody>
-    </PmsManagePage>
+    </AdminManagePage>
   );
 };
 
@@ -275,7 +275,7 @@ export const PmsProfilePage = () => {
   );
 
   return (
-    <PmsManagePage
+    <AdminManagePage
       title="User Profile"
       sectionLabel="Profile"
       sectionIcon={<User />}
@@ -315,6 +315,6 @@ export const PmsProfilePage = () => {
           </FormStack>
         </Card>
       </SystemPageBody>
-    </PmsManagePage>
+    </AdminManagePage>
   );
 };

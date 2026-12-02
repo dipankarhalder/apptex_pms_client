@@ -1,0 +1,54 @@
+[
+  {
+    "id": "QC-2026-01",
+    "inspectionCode": "QC-BCH-2602-A",
+    "batchCode": "BCH-CLK-2602-A",
+    "productName": "Clinker (Intermediate)",
+    "standard": "IS 269 / XRF",
+    "grade": "High Lime Clinker",
+    "compressiveStrength": "N/A (Intermediate)",
+    "moisturePct": "0.4%",
+    "inspector": "Priya Patel",
+    "inspectedDate": "2026-02-20",
+    "status": "Passed"
+  },
+  {
+    "id": "QC-2026-02",
+    "inspectionCode": "QC-BCH-2602-B",
+    "batchCode": "BCH-OPC-2602-B",
+    "productName": "Ordinary Portland Cement (43 Grade)",
+    "standard": "IS 8112",
+    "grade": "43 Grade",
+    "compressiveStrength": "45.8 MPa (28d)",
+    "moisturePct": "0.6%",
+    "inspector": "Priya Patel",
+    "inspectedDate": "2026-02-21",
+    "status": "Passed"
+  },
+  {
+    "id": "QC-2026-03",
+    "inspectionCode": "QC-BCH-2602-C",
+    "batchCode": "BCH-PPC-2602-C",
+    "productName": "Portland Pozzolana Cement (PPC)",
+    "standard": "IS 1489",
+    "grade": "PPC Fly Ash",
+    "compressiveStrength": "38.2 MPa (28d)",
+    "moisturePct": "1.1%",
+    "inspector": "Siddharth Rao",
+    "inspectedDate": "2026-02-22",
+    "status": "Pending"
+  },
+  {
+    "id": "QC-2026-04",
+    "inspectionCode": "QC-RAW-2602-D",
+    "batchCode": "RAW-GYP-002",
+    "productName": "Mineral Gypsum",
+    "standard": "ASTM C22",
+    "grade": "Industrial 85%",
+    "compressiveStrength": "Purity 82.4%",
+    "moisturePct": "2.8%",
+    "inspector": "Pooja Nair",
+    "inspectedDate": "2026-02-19",
+    "status": "Failed"
+  }
+]

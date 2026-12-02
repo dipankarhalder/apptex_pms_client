@@ -11,7 +11,7 @@ export const HrManagePage = ({
   const { isUsername } = useAuthStore();
   const breadcrumbs = [
     {
-      label: "Dashboard",
+      label: "Overview",
       icon: <Dashboard />,
       to: `/${isUsername}`,
     },

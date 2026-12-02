@@ -1,0 +1,41 @@
+[
+  {
+    "id": "AUD-001",
+    "auditCode": "CNT-RPR-2602",
+    "warehouse": "Raipur Central Distribution Warehouse",
+    "zone": "Bulk Storage",
+    "productName": "Limestone",
+    "systemQty": 125000,
+    "physicalQty": 124650,
+    "variance": "-350 Ton",
+    "auditedBy": "Rakesh Verma",
+    "auditDate": "2026-02-19",
+    "status": "Reconciled"
+  },
+  {
+    "id": "AUD-002",
+    "auditCode": "CNT-AMD-2602",
+    "warehouse": "Ahmedabad Regional Distribution Hub",
+    "zone": "Silo Storage",
+    "productName": "Clinker",
+    "systemQty": 68000,
+    "physicalQty": 68000,
+    "variance": "0 Ton",
+    "auditedBy": "Nilesh Patel",
+    "auditDate": "2026-02-20",
+    "status": "Matched"
+  },
+  {
+    "id": "AUD-003",
+    "auditCode": "CNT-BSP-2602",
+    "warehouse": "Bilaspur Bulk Storage Warehouse",
+    "zone": "Receiving",
+    "productName": "Gypsum",
+    "systemQty": 18000,
+    "physicalQty": 17650,
+    "variance": "-350 Ton",
+    "auditedBy": "Amit Singh",
+    "auditDate": "2026-02-21",
+    "status": "Pending"
+  }
+]

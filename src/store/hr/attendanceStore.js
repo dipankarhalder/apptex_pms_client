@@ -29,19 +29,66 @@ export const useAttendanceStore = create(
       },
 
       addAttendanceRecord: (newRecord) => {
+        const normalized = newRecord.summary
+          ? newRecord
+          : {
+              employeeId:
+                newRecord.employeeId || `EMP-${Date.now().toString().slice(-4)}`,
+              name: newRecord.name || "Employee",
+              month: newRecord.month || "February",
+              year: Number(newRecord.year || 2026),
+              totalWorkingDays: Number(newRecord.totalWorkingDays || 22),
+              summary: {
+                present: Number(newRecord.present || 0),
+                leave: Number(newRecord.leave || 0),
+                absent: Number(newRecord.absent || 0),
+              },
+              days: [],
+            };
         set({
-          attendance: [...get().attendance, newRecord],
+          attendance: [...get().attendance, normalized],
         });
       },
 
       updateAttendanceRecord: (employeeId, updatedData) => {
+        const mergeAtt = (att) => {
+          if (updatedData.summary) return { ...att, ...updatedData };
+          return {
+            ...att,
+            ...updatedData,
+            year:
+              updatedData.year !== undefined
+                ? Number(updatedData.year)
+                : att.year,
+            totalWorkingDays:
+              updatedData.totalWorkingDays !== undefined
+                ? Number(updatedData.totalWorkingDays)
+                : att.totalWorkingDays,
+            summary: {
+              ...att.summary,
+              present:
+                updatedData.present !== undefined
+                  ? Number(updatedData.present)
+                  : att.summary?.present,
+              leave:
+                updatedData.leave !== undefined
+                  ? Number(updatedData.leave)
+                  : att.summary?.leave,
+              absent:
+                updatedData.absent !== undefined
+                  ? Number(updatedData.absent)
+                  : att.summary?.absent,
+            },
+          };
+        };
+
         set({
           attendance: get().attendance.map((att) =>
-            att.employeeId === employeeId ? { ...att, ...updatedData } : att,
+            att.employeeId === employeeId ? mergeAtt(att) : att,
           ),
           selectedAttendance:
             get().selectedAttendance?.employeeId === employeeId
-              ? { ...get().selectedAttendance, ...updatedData }
+              ? mergeAtt(get().selectedAttendance)
               : get().selectedAttendance,
         });
       },

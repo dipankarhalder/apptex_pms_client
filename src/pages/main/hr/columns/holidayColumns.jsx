@@ -1,4 +1,4 @@
-import { Edit, Delete } from "../../../../components/common/Icons";
+import { Edit, Delete, View } from "../../../../components/common/Icons";
 import { SortHeader } from "../../../../shared/SortHeader";
 import {
   AppNameColumnHeading,
@@ -19,7 +19,7 @@ const getDateStatus = (dateString) => {
   return "UPCOMING";
 };
 
-export const createHolidayColumns = ({ onEdit, onDelete }) => [
+export const createHolidayColumns = ({ onView, onEdit, onDelete }) => [
   {
     id: "select",
     header: ({ table }) => (
@@ -85,6 +85,15 @@ export const createHolidayColumns = ({ onEdit, onDelete }) => [
       const status = getDateStatus(row.original.date);
       return (
         <div className="app_table_row_btns">
+          {onView && (
+            <button
+              className="app_table_view_btn"
+              onClick={() => onView(row.original.date)}
+              title="View details"
+            >
+              <View />
+            </button>
+          )}
           <ActionButton
             disabled={status === "PAST"}
             onClick={() => onEdit(row.original.date)}

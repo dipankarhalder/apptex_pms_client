@@ -1,12 +1,12 @@
-import { PmsManagePage } from "../pms/PmsManagePage";
-import { Products } from "../../../components/common/Icons";
+import { InvtManagePage } from "../invt/InvtManagePage";
+import { Companies } from "../../../components/common/Icons";
 import { paths } from "../../../config/paths";
 
 export const ManageWarehouse = () => (
-  <PmsManagePage
+  <InvtManagePage
     title="Manage Warehouses"
     sectionLabel="Warehouses"
-    sectionIcon={<Products />}
+    sectionIcon={<Companies />}
     sectionPath={paths.warehouse}
   />
 );

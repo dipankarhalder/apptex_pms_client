@@ -1,0 +1,35 @@
+[
+  {
+    "id": "SHF-001",
+    "shiftName": "Morning Plant Shift",
+    "code": "SHF-MORN",
+    "startTime": "06:00 AM",
+    "endTime": "02:00 PM",
+    "department": "Production",
+    "supervisor": "Rakesh Verma",
+    "headcount": 22,
+    "status": "Active"
+  },
+  {
+    "id": "SHF-002",
+    "shiftName": "Afternoon Dispatch Shift",
+    "code": "SHF-AFTN",
+    "startTime": "02:00 PM",
+    "endTime": "10:00 PM",
+    "department": "Logistics",
+    "supervisor": "Nilesh Patel",
+    "headcount": 16,
+    "status": "Active"
+  },
+  {
+    "id": "SHF-003",
+    "shiftName": "Night Kiln Monitoring",
+    "code": "SHF-NGHT",
+    "startTime": "10:00 PM",
+    "endTime": "06:00 AM",
+    "department": "Production",
+    "supervisor": "Amit Singh",
+    "headcount": 12,
+    "status": "Active"
+  }
+]

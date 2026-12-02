@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PRJ-001",
+    "code": "PRJ-RPR-26",
+    "name": "Raipur Plant Expansion",
+    "clientName": "StoneBuild Cement Industries Pvt Ltd",
+    "manager": "Rakesh Verma",
+    "startDate": "2026-01-10",
+    "endDate": "2026-06-30",
+    "budget": 18500000,
+    "progress": "68%",
+    "status": "In Progress"
+  },
+  {
+    "id": "PRJ-002",
+    "code": "PRJ-VAD-26",
+    "name": "Vadodara Automation",
+    "clientName": "National Cement Corporation Limited",
+    "manager": "Kunal Mehta",
+    "startDate": "2026-02-01",
+    "endDate": "2026-05-15",
+    "budget": 9400000,
+    "progress": "45%",
+    "status": "In Progress"
+  },
+  {
+    "id": "PRJ-003",
+    "code": "PRJ-QC-26",
+    "name": "Quality Compliance 2026",
+    "clientName": "Apex Infra & Developers",
+    "manager": "Priya Patel",
+    "startDate": "2026-01-05",
+    "endDate": "2026-03-25",
+    "budget": 3200000,
+    "progress": "90%",
+    "status": "In Progress"
+  },
+  {
+    "id": "PRJ-004",
+    "code": "PRJ-ISO-26",
+    "name": "ISO 45001 Audit",
+    "clientName": "Metro Civil Works Pvt Ltd",
+    "manager": "Amit Singh",
+    "startDate": "2025-11-15",
+    "endDate": "2026-02-18",
+    "budget": 1800000,
+    "progress": "100%",
+    "status": "Completed"
+  }
+]

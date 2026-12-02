@@ -1,0 +1,32 @@
+[
+  {
+    "id": "PRD-BCH-01",
+    "batchCode": "BCH-CLK-2602-A",
+    "productName": "Clinker (Intermediate)",
+    "plant": "Raipur Kiln Unit #2",
+    "inputMaterials": "Limestone 78%, Clay 16%, Iron Ore 6%",
+    "outputQuantity": "4,200 Ton",
+    "batchDate": "2026-02-20",
+    "status": "Completed"
+  },
+  {
+    "id": "PRD-BCH-02",
+    "batchCode": "BCH-OPC-2602-B",
+    "productName": "Ordinary Portland Cement (43 Grade)",
+    "plant": "Raipur Grinding Unit",
+    "inputMaterials": "Clinker 95%, Gypsum 5%",
+    "outputQuantity": "3,800 Ton",
+    "batchDate": "2026-02-21",
+    "status": "In Progress"
+  },
+  {
+    "id": "PRD-BCH-03",
+    "batchCode": "BCH-PPC-2602-C",
+    "productName": "Portland Pozzolana Cement (PPC)",
+    "plant": "Ahmedabad Grinding Hub",
+    "inputMaterials": "Clinker 68%, Fly Ash 28%, Gypsum 4%",
+    "outputQuantity": "2,900 Ton",
+    "batchDate": "2026-02-23",
+    "status": "Scheduled"
+  }
+]

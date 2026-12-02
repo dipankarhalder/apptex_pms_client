@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import moment from "moment";
 import { Edit, Delete, View } from "../../../components/common/Icons";
 import { SortHeader } from "../../../shared/SortHeader";
 import { useWarehouseStore } from "../../../store/warehouseStore";
@@ -87,20 +86,8 @@ const createWarehouseColumns = ({ onView, onEdit, onDelete }) => [
     },
   },
   {
-    accessorKey: "operationalSince",
-    header: () => <span>Operated from</span>,
-    cell: ({ row }) => {
-      const raw = row.original.operationalSince;
-      return <span>{raw ? moment(raw).format("MMM DD, YYYY") : "-"}</span>;
-    },
-  },
-  {
     accessorKey: "managerName",
     header: () => <span>Manager</span>,
-  },
-  {
-    accessorKey: "phone",
-    header: () => <span>Phone</span>,
   },
   {
     accessorKey: "type",

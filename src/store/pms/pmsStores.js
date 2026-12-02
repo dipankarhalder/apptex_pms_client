@@ -1,5 +1,4 @@
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createCollectionStore } from "../createCollectionStore";
 
 import contactsData from "../../db/pms/contacts.json";
 import dealsData from "../../db/pms/deals.json";
@@ -7,71 +6,36 @@ import activitiesData from "../../db/pms/activities.json";
 import vendorsData from "../../db/pms/vendors.json";
 import suppliersData from "../../db/pms/suppliers.json";
 import trackingsData from "../../db/pms/trackings.json";
+import projectsData from "../../db/pms/projects.json";
 import tasksData from "../../db/pms/tasks.json";
+import timesheetsData from "../../db/pms/timesheets.json";
+import milestonesData from "../../db/pms/milestones.json";
+import risksData from "../../db/pms/risks.json";
+import documentsData from "../../db/pms/documents.json";
 import assetsData from "../../db/pms/assets.json";
 import reportsData from "../../db/pms/reports.json";
 import schedulesData from "../../db/pms/schedules.json";
 import teamsData from "../../db/pms/teams.json";
 import clientsData from "../../db/pms/clients.json";
 import invoicesData from "../../db/pms/invoices.json";
-import onboardData from "../../db/pms/onboard.json";
-import membersData from "../../db/pms/members.json";
-import salariesData from "../../db/pms/salaries.json";
-import attendancesData from "../../db/pms/attendances.json";
-import resourceReportsData from "../../db/pms/resourceReports.json";
 import notificationsData from "../../db/pms/notifications.json";
 
-const createPmsStore = (storageKey, seedData) =>
-  create(
-    persist(
-      (set, get) => ({
-        items: seedData || [],
-        add: (newItem) => {
-          const itemWithId = {
-            id:
-              newItem.id ||
-              (typeof crypto !== "undefined" && crypto.randomUUID
-                ? crypto.randomUUID()
-                : `PMS-${Date.now()}`),
-            ...newItem,
-          };
-          set({ items: [itemWithId, ...get().items] });
-          return itemWithId;
-        },
-        update: (id, updatedData) =>
-          set({
-            items: get().items.map((item) =>
-              item.id === id ? { ...item, ...updatedData } : item,
-            ),
-          }),
-        remove: (id) =>
-          set({ items: get().items.filter((item) => item.id !== id) }),
-        resetToSeedData: () => set({ items: seedData || [] }),
-      }),
-      {
-        name: storageKey,
-        merge: (persistedState, currentState) =>
-          persistedState ?? currentState,
-      },
-    ),
-  );
-
-export const usePmsContactStore = createPmsStore("pmsContactsData", contactsData);
-export const usePmsDealStore = createPmsStore("pmsDealsData", dealsData);
-export const usePmsActivityStore = createPmsStore("pmsActivitiesData", activitiesData);
-export const usePmsVendorStore = createPmsStore("pmsVendorsData", vendorsData);
-export const usePmsSupplierStore = createPmsStore("pmsSuppliersData", suppliersData);
-export const usePmsTrackingStore = createPmsStore("pmsTrackingsData", trackingsData);
-export const usePmsTaskStore = createPmsStore("pmsTasksData", tasksData);
-export const usePmsAssetStore = createPmsStore("pmsAssetsData", assetsData);
-export const usePmsReportStore = createPmsStore("pmsReportsData", reportsData);
-export const usePmsScheduleStore = createPmsStore("pmsSchedulesData", schedulesData);
-export const usePmsTeamStore = createPmsStore("pmsTeamsData", teamsData);
-export const usePmsClientStore = createPmsStore("pmsClientsData", clientsData);
-export const usePmsInvoiceStore = createPmsStore("pmsInvoicesData", invoicesData);
-export const usePmsOnboardStore = createPmsStore("pmsOnboardData", onboardData);
-export const usePmsMemberStore = createPmsStore("pmsMembersData", membersData);
-export const usePmsSalaryStore = createPmsStore("pmsSalariesData", salariesData);
-export const usePmsAttendanceStore = createPmsStore("pmsAttendancesData", attendancesData);
-export const usePmsResourceReportStore = createPmsStore("pmsResourceReportsData", resourceReportsData);
-export const usePmsNotificationStore = createPmsStore("pmsNotificationsData", notificationsData);
+export const usePmsContactStore = createCollectionStore("pmsContactsData", contactsData, "CON");
+export const usePmsDealStore = createCollectionStore("pmsDealsData", dealsData, "DL");
+export const usePmsActivityStore = createCollectionStore("pmsActivitiesData", activitiesData, "ACT");
+export const usePmsVendorStore = createCollectionStore("pmsVendorsData", vendorsData, "VND");
+export const usePmsSupplierStore = createCollectionStore("pmsSuppliersData", suppliersData, "SUP");
+export const usePmsTrackingStore = createCollectionStore("pmsTrackingsData", trackingsData, "TRK");
+export const usePmsProjectStore = createCollectionStore("pmsProjectsData", projectsData, "PRJ");
+export const usePmsTaskStore = createCollectionStore("pmsTasksData", tasksData, "TSK");
+export const usePmsTimesheetStore = createCollectionStore("pmsTimesheetsData", timesheetsData, "TMS");
+export const usePmsMilestoneStore = createCollectionStore("pmsMilestonesData", milestonesData, "MLS");
+export const usePmsRiskStore = createCollectionStore("pmsRisksData", risksData, "RSK");
+export const usePmsDocumentStore = createCollectionStore("pmsDocumentsData", documentsData, "DOC");
+export const usePmsAssetStore = createCollectionStore("pmsAssetsData", assetsData, "AST");
+export const usePmsReportStore = createCollectionStore("pmsReportsData", reportsData, "RPT");
+export const usePmsScheduleStore = createCollectionStore("pmsSchedulesData", schedulesData, "SCH");
+export const usePmsTeamStore = createCollectionStore("pmsTeamsData", teamsData, "TM");
+export const usePmsClientStore = createCollectionStore("pmsClientsData", clientsData, "CL");
+export const usePmsInvoiceStore = createCollectionStore("pmsInvoicesData", invoicesData, "INV");
+export const usePmsNotificationStore = createCollectionStore("pmsNotificationsData", notificationsData, "NTF");

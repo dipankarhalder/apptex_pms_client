@@ -1,0 +1,38 @@
+[
+  {
+    "id": "TKT-001",
+    "ticketNumber": "TKT-2026-101",
+    "customerName": "Urban Projects Ltd",
+    "subject": "12 Damaged PPC Bags in Shipment",
+    "category": "Packaging / Return",
+    "relatedOrder": "DC-AMD-2026-102",
+    "priority": "High",
+    "assignedTo": "Sales-Neha",
+    "createdDate": "2026-02-21",
+    "status": "Open"
+  },
+  {
+    "id": "TKT-002",
+    "ticketNumber": "TKT-2026-102",
+    "customerName": "Patel Infrastructure Group",
+    "subject": "Request 28-Day MTC Strength Certificate",
+    "category": "Quality Document",
+    "relatedOrder": "SO-2026-101",
+    "priority": "Medium",
+    "assignedTo": "Sales-Rahul",
+    "createdDate": "2026-02-20",
+    "status": "Resolved"
+  },
+  {
+    "id": "TKT-003",
+    "ticketNumber": "TKT-2026-103",
+    "customerName": "Mega Constructions",
+    "subject": "Update Delivery Gate Pass Timing",
+    "category": "Logistics",
+    "relatedOrder": "SO-2026-102",
+    "priority": "Low",
+    "assignedTo": "Sales-Ajay",
+    "createdDate": "2026-02-22",
+    "status": "In Progress"
+  }
+]

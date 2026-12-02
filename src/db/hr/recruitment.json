@@ -1,0 +1,35 @@
+[
+  {
+    "id": "REC-001",
+    "jobCode": "JOB-2026-01",
+    "jobTitle": "Senior Kiln Process Engineer",
+    "department": "Production",
+    "location": "Raipur",
+    "applicants": 18,
+    "hiringManager": "Rakesh Verma",
+    "targetDate": "2026-03-15",
+    "status": "Interviewing"
+  },
+  {
+    "id": "REC-002",
+    "jobCode": "JOB-2026-02",
+    "jobTitle": "QC Lab Chemist (XRF)",
+    "department": "Quality Control",
+    "location": "Ahmedabad",
+    "applicants": 12,
+    "hiringManager": "Priya Patel",
+    "targetDate": "2026-03-10",
+    "status": "Open"
+  },
+  {
+    "id": "REC-003",
+    "jobCode": "JOB-2026-03",
+    "jobTitle": "Regional Fleet Coordinator",
+    "department": "Logistics",
+    "location": "Vadodara",
+    "applicants": 9,
+    "hiringManager": "Nilesh Patel",
+    "targetDate": "2026-02-28",
+    "status": "Offer Extended"
+  }
+]

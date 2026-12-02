@@ -1,0 +1,32 @@
+[
+  {
+    "id": "QT-2026-01",
+    "quoteNumber": "QT-2026-401",
+    "clientName": "Mega Constructions",
+    "productSummary": "PPC Cement (1,200 MT Tender)",
+    "validUntil": "2026-03-15",
+    "quotedAmount": 7221600,
+    "owner": "Sales-Ajay",
+    "status": "Sent"
+  },
+  {
+    "id": "QT-2026-02",
+    "quoteNumber": "QT-2026-402",
+    "clientName": "Urban Projects Ltd",
+    "productSummary": "PPC Cement (350 MT Commercial)",
+    "validUntil": "2026-03-05",
+    "quotedAmount": 1982400,
+    "owner": "Sales-Neha",
+    "status": "Accepted"
+  },
+  {
+    "id": "QT-2026-03",
+    "quoteNumber": "QT-2026-403",
+    "clientName": "BuildCorp Infrastructure",
+    "productSummary": "OPC 43 Bulk Supply (500 MT)",
+    "validUntil": "2026-03-20",
+    "quotedAmount": 2950000,
+    "owner": "Sales-Ajay",
+    "status": "Draft"
+  }
+]
