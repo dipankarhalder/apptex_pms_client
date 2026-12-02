@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -8,7 +9,6 @@ import { Input } from "../../shared/Input";
 import { Button } from "../../shared/Button";
 import { emailSchema } from "../../validation/schema";
 import { useToast } from "../../hooks/elem/useToast";
-import { useFindEmail } from "../../hooks/modules/useAuth";
 import { useAuthStore } from "../../store/authStore";
 import {
   Form,
@@ -23,8 +23,8 @@ import {
 export const VerifyEmailPage = () => {
   const navigate = useNavigate();
   const { showToast } = useToast();
-  const { setEmail } = useAuthStore();
-  const { mutateAsync, isPending } = useFindEmail();
+  const { setEmail, checkEmailExists } = useAuthStore();
+  const [isPending, setIsPending] = useState(false);
 
   const {
     register,
@@ -37,25 +37,34 @@ export const VerifyEmailPage = () => {
   });
 
   const onSubmit = async (data) => {
+    setIsPending(true);
     try {
-      const res = await mutateAsync({ email: data.email });
       setEmail(data.email);
-      showToast({
-        type: "success",
-        title: "Successfully email verified",
-        description: res.message,
-      });
-      navigate(paths.login);
-    } catch (err) {
-      const title = err?.response?.statusText || "Error";
-      const description =
-        err?.response?.data?.message || err?.message || "Something went wrong";
+      const exists = await checkEmailExists(data.email);
 
-      if (err?.status === 400) {
-        setEmail(data.email);
+      if (exists) {
+        showToast({
+          type: "success",
+          title: "Email verified",
+          description: "Please enter your password to continue.",
+        });
+        navigate(paths.login);
+      } else {
+        showToast({
+          type: "info",
+          title: "New email address",
+          description: "Please create an account to continue.",
+        });
         navigate(paths.register);
       }
-      showToast({ type: "error", title, description });
+    } catch (err) {
+      showToast({
+        type: "error",
+        title: "Verification failed",
+        description: err?.message || "Could not verify email.",
+      });
+    } finally {
+      setIsPending(false);
     }
   };
 

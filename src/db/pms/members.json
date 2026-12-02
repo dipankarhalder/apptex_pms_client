@@ -1,0 +1,68 @@
+[
+  {
+    "id": "MEM-001",
+    "employeeCode": "EMP-001",
+    "name": "Rakesh Verma",
+    "designation": "Plant Warehouse Manager",
+    "department": "Warehouse Ops",
+    "email": "rakesh.verma@stonebuildcement.com",
+    "phone": "+91-9826100101",
+    "allocation": "100%",
+    "status": "Active"
+  },
+  {
+    "id": "MEM-002",
+    "employeeCode": "EMP-002",
+    "name": "Priya Patel",
+    "designation": "Lead QC Inspector",
+    "department": "Quality Control",
+    "email": "priya.patel@stonebuildcement.com",
+    "phone": "+91-9826100102",
+    "allocation": "100%",
+    "status": "Active"
+  },
+  {
+    "id": "MEM-003",
+    "employeeCode": "EMP-003",
+    "name": "Nilesh Patel",
+    "designation": "Regional Hub Lead",
+    "department": "Logistics",
+    "email": "nilesh.patel@nationalcementcorp.com",
+    "phone": "+91-9826100103",
+    "allocation": "85%",
+    "status": "Active"
+  },
+  {
+    "id": "MEM-004",
+    "employeeCode": "EMP-004",
+    "name": "Kunal Mehta",
+    "designation": "Automation Engineer",
+    "department": "Engineering",
+    "email": "kunal.mehta@nationalcementcorp.com",
+    "phone": "+91-9826100104",
+    "allocation": "100%",
+    "status": "Active"
+  },
+  {
+    "id": "MEM-005",
+    "employeeCode": "EMP-005",
+    "name": "Amit Singh",
+    "designation": "Safety Supervisor",
+    "department": "Safety",
+    "email": "amit.singh@stonebuildcement.com",
+    "phone": "+91-9826100105",
+    "allocation": "75%",
+    "status": "Active"
+  },
+  {
+    "id": "MEM-006",
+    "employeeCode": "EMP-006",
+    "name": "Rahul Sharma",
+    "designation": "Senior Machine Operator",
+    "department": "Production",
+    "email": "rahul.sharma@stonebuildcement.com",
+    "phone": "+91-9826100106",
+    "allocation": "100%",
+    "status": "Inactive"
+  }
+]

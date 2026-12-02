@@ -18,12 +18,12 @@ export const CrmManagePage = ({
     {
       label: "CRM",
       icon: <CustomerSystem />,
-      to: `/${isUsername}/crm`,
+      to: `/${isUsername}/cms`,
     },
     {
       label: sectionLabel,
       icon: sectionIcon,
-      to: `/${isUsername}/crm/${sectionPath}`,
+      to: `/${isUsername}/cms/${sectionPath}`,
     },
   ];
 

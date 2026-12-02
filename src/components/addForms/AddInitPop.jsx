@@ -1,27 +1,55 @@
 import { useState } from "react";
 import styled from "styled-components";
 import { AddCompanyForm } from "./AddCompanyForm";
-import { AddProject, AddCompany, AddWarehouse } from "../common/Icons";
+import { AddProject, AddCompany, AddWarehouse, Cross } from "../common/Icons";
 import { borderRadius, fontSize, fontWeight } from "../../styles/mixins";
 
 export const AppInitPopCover = styled.div`
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100vh;
-  padding: 0px;
-  background: rgba(0, 0, 0, 0.8);
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
   display: flex;
   justify-content: center;
   align-items: center;
+  z-index: 999;
 `;
 
 export const AppInitPopInside = styled.div`
+  position: relative;
   padding: 28px 26px;
   ${borderRadius("10px")}
   width: 500px;
+  max-width: 100%;
   background: ${({ theme }) => theme.colors.white100};
+  box-shadow: ${({ theme }) => theme.colors.shadow1};
+`;
+
+export const AppInitCloseBtn = styled.button`
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: ${({ theme }) => theme.colors.gray100};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  & > svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.gray90};
+  }
 `;
 
 export const AppSelectionInit = styled.div`
@@ -57,7 +85,13 @@ export const AppSelectionInit = styled.div`
       width: 30%;
       align-items: center;
       padding: 16px 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
       ${borderRadius("6px")}
+
+      &:hover {
+        transform: translateY(-2px);
+      }
 
       &:nth-child(1) {
         background: ${({ theme }) => theme.colors.green100};
@@ -94,14 +128,23 @@ export const AppSelectionInit = styled.div`
   }
 `;
 
-export const AddInitPop = () => {
+export const AddInitPop = ({ onClose }) => {
   const [companyPop, setCompanyPop] = useState(false);
 
   const handleCompanyPop = () => setCompanyPop(!companyPop);
 
   return (
-    <AppInitPopCover>
-      <AppInitPopInside>
+    <AppInitPopCover onClick={onClose}>
+      <AppInitPopInside onClick={(e) => e.stopPropagation()}>
+        {onClose && (
+          <AppInitCloseBtn
+            type="button"
+            aria-label="Close"
+            onClick={onClose}
+          >
+            <Cross />
+          </AppInitCloseBtn>
+        )}
         {!companyPop && (
           <AppSelectionInit>
             <h2>If don't you know us? Please explore</h2>

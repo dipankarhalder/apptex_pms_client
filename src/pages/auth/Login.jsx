@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -5,7 +6,6 @@ import { Email, Pass } from "../../components/common/Icons";
 import { Password } from "../../shared/Password";
 import { Button } from "../../shared/Button";
 import { loginSchema } from "../../validation/schema";
-import { useLogin } from "../../hooks/modules/useAuth";
 import { useToast } from "../../hooks/elem/useToast";
 import { useAuthStore } from "../../store/authStore";
 import {
@@ -21,8 +21,8 @@ import {
 export const LoginPage = () => {
   const navigate = useNavigate();
   const { showToast } = useToast();
-  const { isEmail, setUsername } = useAuthStore();
-  const { mutateAsync, isPending } = useLogin();
+  const { isEmail, loginUser } = useAuthStore();
+  const [isPending, setIsPending] = useState(false);
 
   const {
     register,
@@ -35,27 +35,27 @@ export const LoginPage = () => {
   });
 
   const showErrorToast = (err) => {
-    const title = err?.response?.statusText || "Error";
-    const description =
-      err?.response?.data?.message || err?.message || "Something went wrong";
-    showToast({ type: "error", title, description });
+    const description = err?.message || "Something went wrong";
+    showToast({ type: "error", title: "Login failed", description });
   };
 
   const onSubmit = async (data) => {
+    setIsPending(true);
     try {
-      const res = await mutateAsync({
+      const user = await loginUser({
         email: isEmail,
         password: data.password,
       });
-      setUsername(res.user.username);
       showToast({
         type: "success",
         title: "Successfully logged-in",
-        description: res.message,
+        description: `Welcome back, ${user.name}!`,
       });
-      navigate(`/${res.user.username}`);
+      navigate(`/${user.username}`);
     } catch (err) {
       showErrorToast(err);
+    } finally {
+      setIsPending(false);
     }
   };
 
@@ -90,7 +90,7 @@ export const LoginPage = () => {
         <Button
           type="submit"
           fullWidth
-          disabled={isSubmitting || !!errors.email}
+          disabled={isSubmitting || !!errors.password}
           loading={isPending}
         >
           Login to access

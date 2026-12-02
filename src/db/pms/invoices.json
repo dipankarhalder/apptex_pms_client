@@ -1,0 +1,42 @@
+[
+  {
+    "id": "PMS-INV-101",
+    "invoiceNumber": "PMS-INV-2026-101",
+    "clientName": "Apex Infra & Developers",
+    "project": "Annual OPC Bulk Supply",
+    "issueDate": "2026-02-01",
+    "dueDate": "2026-02-28",
+    "amount": 4850000,
+    "status": "Paid"
+  },
+  {
+    "id": "PMS-INV-102",
+    "invoiceNumber": "PMS-INV-2026-102",
+    "clientName": "Metro Civil Works Pvt Ltd",
+    "project": "Highway Flyover PPC Contract",
+    "issueDate": "2026-02-10",
+    "dueDate": "2026-03-10",
+    "amount": 3250000,
+    "status": "Pending"
+  },
+  {
+    "id": "PMS-INV-103",
+    "invoiceNumber": "PMS-INV-2026-103",
+    "clientName": "Patel Infrastructure Group",
+    "project": "Gujarat Regional Supply",
+    "issueDate": "2026-01-20",
+    "dueDate": "2026-02-15",
+    "amount": 6000000,
+    "status": "Paid"
+  },
+  {
+    "id": "PMS-INV-104",
+    "invoiceNumber": "PMS-INV-2026-104",
+    "clientName": "BuildCorp Infrastructure",
+    "project": "OPC 43 Lot #4",
+    "issueDate": "2026-01-25",
+    "dueDate": "2026-02-12",
+    "amount": 1250000,
+    "status": "Overdue"
+  }
+]

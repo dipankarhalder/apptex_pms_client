@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ATT-001",
+    "employeeCode": "EMP-001",
+    "name": "Rakesh Verma",
+    "department": "Warehouse Ops",
+    "month": "Feb 2026",
+    "presentDays": 20,
+    "leaveDays": 1,
+    "absentDays": 0,
+    "overtimeHours": 6,
+    "status": "Regular"
+  },
+  {
+    "id": "ATT-002",
+    "employeeCode": "EMP-002",
+    "name": "Priya Patel",
+    "department": "Quality Control",
+    "month": "Feb 2026",
+    "presentDays": 21,
+    "leaveDays": 0,
+    "absentDays": 0,
+    "overtimeHours": 4,
+    "status": "Regular"
+  },
+  {
+    "id": "ATT-003",
+    "employeeCode": "EMP-003",
+    "name": "Nilesh Patel",
+    "department": "Logistics",
+    "month": "Feb 2026",
+    "presentDays": 18,
+    "leaveDays": 2,
+    "absentDays": 1,
+    "overtimeHours": 2,
+    "status": "Irregular"
+  },
+  {
+    "id": "ATT-004",
+    "employeeCode": "EMP-004",
+    "name": "Kunal Mehta",
+    "department": "Engineering",
+    "month": "Feb 2026",
+    "presentDays": 21,
+    "leaveDays": 0,
+    "absentDays": 0,
+    "overtimeHours": 10,
+    "status": "Regular"
+  },
+  {
+    "id": "ATT-005",
+    "employeeCode": "EMP-005",
+    "name": "Amit Singh",
+    "department": "Safety",
+    "month": "Feb 2026",
+    "presentDays": 19,
+    "leaveDays": 2,
+    "absentDays": 0,
+    "overtimeHours": 0,
+    "status": "Regular"
+  }
+]

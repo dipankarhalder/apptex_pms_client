@@ -2,7 +2,6 @@ import styled from "styled-components";
 import avatar from "/img/12.png";
 import { borderRadius, fontSize, fontWeight } from "../../styles/mixins";
 import { useAuthStore } from "../../store/authStore";
-import { useGetProfile } from "../../hooks/useProfile";
 import { Logout } from "../common/Icons";
 
 export const AppRightSidebarCover = styled.div`
@@ -74,10 +73,7 @@ export const AppLogoutBtn = styled.div`
 `;
 
 export const RightSidebar = () => {
-  const { logout } = useAuthStore();
-  const { data, isLoading } = useGetProfile();
-
-  if (isLoading) return <div>Loading profile...</div>;
+  const { logout, currentUser, isUsername, isEmail } = useAuthStore();
 
   return (
     <AppRightSidebarCover>
@@ -86,8 +82,8 @@ export const RightSidebar = () => {
           <img src={avatar} alt="dipankar" />
         </span>
         <AppUserProfile>
-          <h2>{data.user.name}</h2>
-          <p>{data.user.email}</p>
+          <h2>{currentUser?.name || isUsername || "User"}</h2>
+          <p>{currentUser?.email || isEmail || ""}</p>
         </AppUserProfile>
         <AppLogoutBtn onClick={() => logout()}>
           <Logout />

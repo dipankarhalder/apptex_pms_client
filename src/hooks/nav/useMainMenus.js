@@ -15,7 +15,12 @@ export const useAdminMenus = () => {
           label: "Dashboard",
           path: `/${isUsername}`,
         },
-        { id: 2, icon: Anasysis, label: "Analytics", path: "/" },
+        {
+          id: 2,
+          icon: Anasysis,
+          label: "Analytics",
+          path: `/${isUsername}/analytics`,
+        },
       ],
     },
   ];

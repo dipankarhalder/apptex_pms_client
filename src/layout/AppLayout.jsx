@@ -1,9 +1,13 @@
+import { useEffect, useState } from "react";
 import { Outlet, Navigate, useMatches } from "react-router-dom";
 import { paths } from "../config/paths";
 import { AdminSidebar } from "../components/mainsidebar/AdminSidebar";
 import { AddInitPop } from "../components/addForms/AddInitPop";
 import { useAuthStore } from "../store/authStore";
-import { useGetProfile } from "../hooks/modules/useProfile";
+import { useCompanyStore } from "../store/companyStore";
+import { useWarehouseStore } from "../store/warehouseStore";
+import { useStatusStore } from "../store/statusStore";
+import { useProductStore } from "../store/productStore";
 
 import { useAdminMenus } from "../hooks/nav/useMainMenus";
 import { useCmsMenus } from "../hooks/nav/useCmsMenus";
@@ -50,23 +54,41 @@ const MODULE_CONFIG = {
 
 export const AppLayout = () => {
   const matches = useMatches();
+  const [initPopDismissed, setInitPopDismissed] = useState(false);
   const { accessToken, isAuthChecked } = useAuthStore();
-  const { data: profile, isLoading, isError } = useGetProfile();
+  const companyInfo = useCompanyStore((state) => state.companyInfo);
+  const companyFetched = useCompanyStore((state) => state.hasFetched);
+  const fetchCompanies = useCompanyStore((state) => state.fetchCompanies);
+  const warehouseList = useWarehouseStore((state) => state.warehouseList);
+  const warehouseFetched = useWarehouseStore((state) => state.hasFetched);
+  const fetchWarehouses = useWarehouseStore((state) => state.fetchWarehouses);
+  const fetchStatuses = useStatusStore((state) => state.fetchStatuses);
+  const fetchProducts = useProductStore((state) => state.fetchProducts);
+
+  useEffect(() => {
+    if (!accessToken) return;
+    fetchCompanies();
+    fetchWarehouses();
+    fetchStatuses();
+    fetchProducts();
+  }, [accessToken, fetchCompanies, fetchWarehouses, fetchStatuses, fetchProducts]);
 
   const moduleKey = matches.find((m) => m.handle?.module)?.handle.module;
   const moduleConfig = MODULE_CONFIG[moduleKey] ?? {};
   const menuItems = moduleConfig.useMenus ? moduleConfig.useMenus() : [];
 
   if (!isAuthChecked) return <div>Checking session...</div>;
-  if (!accessToken || isError) {
+  if (!accessToken) {
     return <Navigate to={paths.verifiEmail} replace />;
   }
-  if (isLoading) return <div>Loading profile...</div>;
 
   const needsInitPop =
     moduleConfig.showInitPopup &&
-    profile?.otherInfo?.companies === 0 &&
-    profile?.otherInfo?.warehouses === 0;
+    !initPopDismissed &&
+    companyFetched &&
+    warehouseFetched &&
+    companyInfo.length === 0 &&
+    warehouseList.length === 0;
 
   return (
     <AppAuthCover>
@@ -80,7 +102,9 @@ export const AppLayout = () => {
         </AppInsideContentCover>
       </AppMainContextCover>
 
-      {needsInitPop && <AddInitPop />}
+      {needsInitPop && (
+        <AddInitPop onClose={() => setInitPopDismissed(true)} />
+      )}
       <AppBgTopSection />
     </AppAuthCover>
   );

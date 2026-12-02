@@ -1,0 +1,42 @@
+[
+  {
+    "id": "PRJ-RPT-01",
+    "title": "Q1 Clinker & OPC Production Efficiency",
+    "reportType": "Production",
+    "project": "Raipur Plant Expansion",
+    "period": "Q1 2026",
+    "generatedBy": "Rakesh Verma",
+    "generatedAt": "2026-02-18",
+    "status": "Approved"
+  },
+  {
+    "id": "PRJ-RPT-02",
+    "title": "Warehouse Capacity & Dispatch Turnaround",
+    "reportType": "Logistics",
+    "project": "Regional Hub Optimization",
+    "period": "Feb 2026",
+    "generatedBy": "Nilesh Patel",
+    "generatedAt": "2026-02-20",
+    "status": "Published"
+  },
+  {
+    "id": "PRJ-RPT-03",
+    "title": "Raw Material Wastage & Return Analysis",
+    "reportType": "Quality & Cost",
+    "project": "Quality Compliance 2026",
+    "period": "Jan-Feb 2026",
+    "generatedBy": "Priya Patel",
+    "generatedAt": "2026-02-21",
+    "status": "Pending Review"
+  },
+  {
+    "id": "PRJ-RPT-04",
+    "title": "ISO 45001 Safety & Incident Audit",
+    "reportType": "Compliance",
+    "project": "ISO 45001 Audit",
+    "period": "FY 2025-26",
+    "generatedBy": "Amit Singh",
+    "generatedAt": "2026-02-15",
+    "status": "Approved"
+  }
+]
