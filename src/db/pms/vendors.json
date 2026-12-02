@@ -1,0 +1,62 @@
+[
+  {
+    "id": "VND-001",
+    "name": "Kalinga Mineral Traders",
+    "code": "VND-KMT-01",
+    "category": "Raw Materials",
+    "contactPerson": "Deepak Chawla",
+    "email": "sales@kalingaminerals.in",
+    "phone": "+91-9937055667",
+    "city": "Bhubaneswar",
+    "rating": "4.8 / 5",
+    "status": "Active"
+  },
+  {
+    "id": "VND-002",
+    "name": "Vindhya Packaging Solutions",
+    "code": "VND-VPS-02",
+    "category": "Packaging & Bags",
+    "contactPerson": "Manoj Tiwari",
+    "email": "orders@vindhyapack.com",
+    "phone": "+91-9826011223",
+    "city": "Indore",
+    "rating": "4.6 / 5",
+    "status": "Active"
+  },
+  {
+    "id": "VND-003",
+    "name": "Deccan Heavy Machineries",
+    "code": "VND-DHM-03",
+    "category": "Plant Equipment",
+    "contactPerson": "Sandeep Reddy",
+    "email": "support@deccanmachinery.in",
+    "phone": "+91-9849033445",
+    "city": "Hyderabad",
+    "rating": "4.4 / 5",
+    "status": "Active"
+  },
+  {
+    "id": "VND-004",
+    "name": "Bharat Logistics Solutions",
+    "code": "VND-BLS-04",
+    "category": "Freight & Fleet",
+    "contactPerson": "Sunita Joshi",
+    "email": "dispatch@bharatlogistics.com",
+    "phone": "+91-9711022334",
+    "city": "Nagpur",
+    "rating": "4.5 / 5",
+    "status": "Active"
+  },
+  {
+    "id": "VND-005",
+    "name": "Shakti Fuel & Coal Corp",
+    "code": "VND-SFC-05",
+    "category": "Energy & Fuel",
+    "contactPerson": "Harish Goyal",
+    "email": "harish@shakticoal.in",
+    "phone": "+91-9425066778",
+    "city": "Bilaspur",
+    "rating": "3.9 / 5",
+    "status": "Inactive"
+  }
+]

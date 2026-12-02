@@ -1,0 +1,52 @@
+[
+  {
+    "id": "ACT-001",
+    "title": "Site Quality Audit — Raipur Plant",
+    "type": "Inspection",
+    "assignedTo": "Rakesh Verma",
+    "relatedEntity": "WH-RPR-DC01",
+    "scheduledDate": "2026-02-18",
+    "priority": "High",
+    "status": "Completed"
+  },
+  {
+    "id": "ACT-002",
+    "title": "Contract Renewal Call with Apex Infra",
+    "type": "Call",
+    "assignedTo": "Rahul Verma",
+    "relatedEntity": "DL-101",
+    "scheduledDate": "2026-02-21",
+    "priority": "Medium",
+    "status": "In Progress"
+  },
+  {
+    "id": "ACT-003",
+    "title": "Dispatch Schedule Alignment Meeting",
+    "type": "Meeting",
+    "assignedTo": "Nilesh Patel",
+    "relatedEntity": "WH-AMD-DC01",
+    "scheduledDate": "2026-02-24",
+    "priority": "High",
+    "status": "Scheduled"
+  },
+  {
+    "id": "ACT-004",
+    "title": "Send Revised Rate Card to Metro Civil",
+    "type": "Email",
+    "assignedTo": "Neha Kapoor",
+    "relatedEntity": "DL-102",
+    "scheduledDate": "2026-02-25",
+    "priority": "Medium",
+    "status": "Pending"
+  },
+  {
+    "id": "ACT-005",
+    "title": "Clinker Silo Calibration Review",
+    "type": "Maintenance",
+    "assignedTo": "Amit Singh",
+    "relatedEntity": "WH-BSP-BS01",
+    "scheduledDate": "2026-03-01",
+    "priority": "Low",
+    "status": "Scheduled"
+  }
+]

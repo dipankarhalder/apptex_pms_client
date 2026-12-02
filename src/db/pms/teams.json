@@ -1,0 +1,52 @@
+[
+  {
+    "id": "TM-001",
+    "name": "Raipur Kiln & Production Team",
+    "lead": "Rakesh Verma",
+    "department": "Production",
+    "membersCount": 18,
+    "activeProject": "Raipur Plant Expansion",
+    "location": "Raipur",
+    "status": "Active"
+  },
+  {
+    "id": "TM-002",
+    "name": "Quality Assurance & Lab Squad",
+    "lead": "Priya Patel",
+    "department": "Quality Control",
+    "membersCount": 9,
+    "activeProject": "Quality Compliance 2026",
+    "location": "Ahmedabad",
+    "status": "Active"
+  },
+  {
+    "id": "TM-003",
+    "name": "Western Logistics & Dispatch",
+    "lead": "Nilesh Patel",
+    "department": "Logistics",
+    "membersCount": 14,
+    "activeProject": "Regional Hub Optimization",
+    "location": "Vadodara",
+    "status": "Active"
+  },
+  {
+    "id": "TM-004",
+    "name": "Plant Automation & Maintenance",
+    "lead": "Kunal Mehta",
+    "department": "Engineering",
+    "membersCount": 11,
+    "activeProject": "Vadodara Automation",
+    "location": "Vadodara",
+    "status": "Active"
+  },
+  {
+    "id": "TM-005",
+    "name": "EHS & Safety Compliance Unit",
+    "lead": "Amit Singh",
+    "department": "Safety",
+    "membersCount": 6,
+    "activeProject": "ISO 45001 Audit",
+    "location": "Bilaspur",
+    "status": "Active"
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "SAL-001",
+    "employeeCode": "EMP-001",
+    "name": "Rakesh Verma",
+    "department": "Warehouse Ops",
+    "payPeriod": "Feb 2026",
+    "grossSalary": 68000,
+    "deductions": 6200,
+    "netSalary": 61800,
+    "status": "Paid"
+  },
+  {
+    "id": "SAL-002",
+    "employeeCode": "EMP-002",
+    "name": "Priya Patel",
+    "department": "Quality Control",
+    "payPeriod": "Feb 2026",
+    "grossSalary": 52000,
+    "deductions": 4500,
+    "netSalary": 47500,
+    "status": "Paid"
+  },
+  {
+    "id": "SAL-003",
+    "employeeCode": "EMP-003",
+    "name": "Nilesh Patel",
+    "department": "Logistics",
+    "payPeriod": "Feb 2026",
+    "grossSalary": 61000,
+    "deductions": 5400,
+    "netSalary": 55600,
+    "status": "Processing"
+  },
+  {
+    "id": "SAL-004",
+    "employeeCode": "EMP-004",
+    "name": "Kunal Mehta",
+    "department": "Engineering",
+    "payPeriod": "Feb 2026",
+    "grossSalary": 74000,
+    "deductions": 7100,
+    "netSalary": 66900,
+    "status": "Paid"
+  },
+  {
+    "id": "SAL-005",
+    "employeeCode": "EMP-005",
+    "name": "Amit Singh",
+    "department": "Safety",
+    "payPeriod": "Feb 2026",
+    "grossSalary": 46000,
+    "deductions": 3800,
+    "netSalary": 42200,
+    "status": "Pending"
+  }
+]

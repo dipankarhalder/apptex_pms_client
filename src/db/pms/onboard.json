@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ONB-001",
+    "employeeCode": "EMP-101",
+    "name": "Siddharth Rao",
+    "role": "Kiln Control Engineer",
+    "department": "Production",
+    "assignedProject": "Raipur Plant Expansion",
+    "joiningDate": "2026-02-10",
+    "checklistProgress": "5 / 5 Docs",
+    "status": "Completed"
+  },
+  {
+    "id": "ONB-002",
+    "employeeCode": "EMP-102",
+    "name": "Pooja Nair",
+    "role": "Quality Analyst",
+    "department": "Quality Control",
+    "assignedProject": "Quality Compliance 2026",
+    "joiningDate": "2026-02-16",
+    "checklistProgress": "4 / 5 Docs",
+    "status": "In Progress"
+  },
+  {
+    "id": "ONB-003",
+    "employeeCode": "EMP-103",
+    "name": "Manish Kulkarni",
+    "role": "Logistics Planner",
+    "department": "Logistics",
+    "assignedProject": "Regional Hub Optimization",
+    "joiningDate": "2026-02-20",
+    "checklistProgress": "3 / 5 Docs",
+    "status": "Pending"
+  },
+  {
+    "id": "ONB-004",
+    "employeeCode": "EMP-104",
+    "name": "Divya Menon",
+    "role": "PLC Automation Specialist",
+    "department": "Engineering",
+    "assignedProject": "Vadodara Automation",
+    "joiningDate": "2026-02-24",
+    "checklistProgress": "5 / 5 Docs",
+    "status": "Completed"
+  }
+]

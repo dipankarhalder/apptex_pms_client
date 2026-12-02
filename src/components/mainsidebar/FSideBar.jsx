@@ -140,6 +140,7 @@ export const AppMsidebarCover = styled.div`
           gap: 1px;
           border-radius: 6px;
           padding: 8px 4px;
+          cursor: pointer;
           background: ${({ theme }) => theme.colors.magenta100};
 
           & > svg {
@@ -163,7 +164,7 @@ export const AppMsidebarCover = styled.div`
 `;
 
 export const FSideBar = () => {
-  const { isUsername } = useAuthStore();
+  const { isUsername, logout } = useAuthStore();
 
   return (
     <AppMsidebarCover>
@@ -247,7 +248,7 @@ export const FSideBar = () => {
             </NavLink>
           </li>
           <li>
-            <div className="app_logout_btns">
+            <div className="app_logout_btns" onClick={logout}>
               <Logout />
               <p>Logout</p>
             </div>

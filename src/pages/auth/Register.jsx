@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -9,7 +10,6 @@ import { Button } from "../../shared/Button";
 import { PassRules } from "../../components/auth/PassRules";
 import { registerSchema } from "../../validation/schema";
 import { useToast } from "../../hooks/elem/useToast";
-import { useRegister } from "../../hooks/modules/useAuth";
 import { useAuthStore } from "../../store/authStore";
 import {
   Form,
@@ -25,8 +25,8 @@ import {
 export const RegisterPage = () => {
   const navigate = useNavigate();
   const { showToast } = useToast();
-  const { isEmail } = useAuthStore();
-  const { mutateAsync, isPending } = useRegister();
+  const { isEmail, registerUser } = useAuthStore();
+  const [isPending, setIsPending] = useState(false);
 
   const {
     control,
@@ -49,15 +49,14 @@ export const RegisterPage = () => {
   });
 
   const showErrorToast = (err) => {
-    const title = err?.response?.statusText || "Error";
-    const description =
-      err?.response?.data?.message || err?.message || "Something went wrong";
-    showToast({ type: "error", title, description });
+    const description = err?.message || "Something went wrong";
+    showToast({ type: "error", title: "Registration failed", description });
   };
 
   const onSubmit = async (data) => {
+    setIsPending(true);
     try {
-      const res = await mutateAsync({
+      const res = await registerUser({
         email: isEmail,
         firstName: data.firstName,
         lastName: data.lastName,
@@ -66,11 +65,15 @@ export const RegisterPage = () => {
       showToast({
         type: "success",
         title: "Successfully user created",
-        description: res.message,
+        description: res?.session
+          ? "Account created. Redirecting..."
+          : "Account created! Please check your email to confirm (if enabled), then log in.",
       });
       navigate(paths.verifiEmail);
     } catch (err) {
       showErrorToast(err);
+    } finally {
+      setIsPending(false);
     }
   };
 
@@ -126,7 +129,7 @@ export const RegisterPage = () => {
         <Button
           type="submit"
           fullWidth
-          disabled={isSubmitting || !!errors.email}
+          disabled={isSubmitting}
           loading={isPending}
         >
           Create an account

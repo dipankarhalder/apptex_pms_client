@@ -1,49 +1,133 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import warehouseData from "../db/warehouse.json";
+import { supabase } from "../config/supabaseClient";
+import {
+  mapWarehouseFromDb,
+  mapWarehouseToDb,
+} from "../utils/supabaseMappers";
+import warehouseSeedData from "../db/warehouse.json";
+
+const isUuid = (id) =>
+  typeof id === "string" &&
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
 
 export const useWarehouseStore = create(
   persist(
     (set, get) => ({
-      warehouseList: warehouseData,
+      warehouseList: warehouseSeedData,
       selectedWarehouse: null,
+      isLoading: false,
+      hasFetched: false,
+      error: null,
+
+      fetchWarehouses: async () => {
+        set({ isLoading: true, error: null });
+        const { data, error } = await supabase
+          .from("warehouses")
+          .select("*")
+          .eq("is_deleted", false)
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          const fallback = get().warehouseList.length
+            ? get().warehouseList
+            : warehouseSeedData;
+          set({
+            warehouseList: fallback,
+            isLoading: false,
+            hasFetched: true,
+            error: error.message,
+          });
+          return fallback;
+        }
+
+        const mapped = (data || []).map(mapWarehouseFromDb);
+        const nextList = mapped.length > 0 ? mapped : get().warehouseList;
+        set({ warehouseList: nextList, isLoading: false, hasFetched: true });
+        return nextList;
+      },
 
       getWarehouseByCode: (warehouseId) => {
         const warehouse = get().warehouseList.find(
           (item) => item.id === warehouseId,
         );
-
         set({ selectedWarehouse: warehouse || null });
         return warehouse;
       },
 
-      // 2️⃣ Get warehouses by companyId
       getWarehousesByCompanyId: (companyId) => {
         return get().warehouseList.filter(
           (warehouse) => warehouse.companyId === companyId,
         );
       },
 
-      // 3️⃣ Add new warehouse
-      addWarehouse: (newWarehouse) => {
-        set({
-          warehouseList: [...get().warehouseList, newWarehouse],
-        });
+      addWarehouse: async (newWarehouse) => {
+        try {
+          const { data, error } = await supabase
+            .from("warehouses")
+            .insert(mapWarehouseToDb(newWarehouse))
+            .select()
+            .single();
+
+          if (!error && data) {
+            const created = mapWarehouseFromDb(data);
+            set({ warehouseList: [created, ...get().warehouseList] });
+            return created;
+          }
+        } catch {
+          // Fall back to local persisted store
+        }
+
+        const localCreated = {
+          id: `WH-${Date.now()}`,
+          status: "Active",
+          isDeleted: false,
+          ...newWarehouse,
+        };
+        set({ warehouseList: [localCreated, ...get().warehouseList] });
+        return localCreated;
       },
 
-      // 4️⃣ Update warehouse
-      updateWarehouse: (warehouseId, updatedData) => {
+      updateWarehouse: async (warehouseId, updatedData) => {
+        let updatedRecord = null;
+        if (isUuid(warehouseId)) {
+          try {
+            const { data, error } = await supabase
+              .from("warehouses")
+              .update(mapWarehouseToDb(updatedData, true))
+              .eq("id", warehouseId)
+              .select()
+              .single();
+            if (!error && data) updatedRecord = mapWarehouseFromDb(data);
+          } catch {
+            // Fall back to local update
+          }
+        }
+
         set({
           warehouseList: get().warehouseList.map((warehouse) =>
             warehouse.id === warehouseId
-              ? { ...warehouse, ...updatedData }
+              ? updatedRecord || { ...warehouse, ...updatedData }
               : warehouse,
           ),
         });
       },
 
-      // 5️⃣ Delete warehouse
-      deleteWarehouse: (warehouseId) => {
+      deleteWarehouse: async (warehouseId) => {
+        if (isUuid(warehouseId)) {
+          try {
+            await supabase
+              .from("warehouses")
+              .update({
+                is_deleted: true,
+                deleted_at: new Date().toISOString(),
+              })
+              .eq("id", warehouseId);
+          } catch {
+            // Continue with local state removal
+          }
+        }
+
         set({
           warehouseList: get().warehouseList.filter(
             (warehouse) => warehouse.id !== warehouseId,
@@ -55,26 +139,26 @@ export const useWarehouseStore = create(
         });
       },
 
-      // 6️⃣ Clear selected warehouse
       clearSelectedWarehouse: () => {
         set({ selectedWarehouse: null });
       },
 
-      // 7️⃣ Reset to seed JSON
       resetToSeedData: () => {
         set({
-          warehouseList: warehouseData,
+          warehouseList: warehouseSeedData,
           selectedWarehouse: null,
+          hasFetched: false,
+          error: null,
         });
       },
     }),
     {
       name: "warehouseData",
-
-      // Prevent seed JSON from overwriting persisted data
-      merge: (persistedState, currentState) => {
-        return persistedState ?? currentState;
-      },
+      partialize: (state) => ({ warehouseList: state.warehouseList }),
+      merge: (persistedState, currentState) => ({
+        ...currentState,
+        ...(persistedState || {}),
+      }),
     },
   ),
 );

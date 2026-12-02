@@ -1,0 +1,68 @@
+[
+  {
+    "id": "CON-001",
+    "name": "Rajesh Kulkarni",
+    "companyName": "StoneBuild Cement Industries Pvt Ltd",
+    "designation": "VP Procurement",
+    "email": "rajesh.kulkarni@stonebuildcement.com",
+    "phone": "+91-9820112233",
+    "city": "Raipur",
+    "type": "Primary",
+    "status": "Active"
+  },
+  {
+    "id": "CON-002",
+    "name": "Meera Deshmukh",
+    "companyName": "National Cement Corporation Limited",
+    "designation": "Head of Operations",
+    "email": "meera.d@nationalcementcorp.com",
+    "phone": "+91-9825044556",
+    "city": "Ahmedabad",
+    "type": "Decision Maker",
+    "status": "Active"
+  },
+  {
+    "id": "CON-003",
+    "name": "Arvind Nair",
+    "companyName": "Apex Infra & Developers",
+    "designation": "Project Director",
+    "email": "arvind@apexinfra.in",
+    "phone": "+91-9845099887",
+    "city": "Bengaluru",
+    "type": "Client",
+    "status": "Active"
+  },
+  {
+    "id": "CON-004",
+    "name": "Sunita Joshi",
+    "companyName": "Bharat Logistics Solutions",
+    "designation": "Fleet Coordinator",
+    "email": "sunita@bharatlogistics.com",
+    "phone": "+91-9711022334",
+    "city": "Nagpur",
+    "type": "Logistics",
+    "status": "Active"
+  },
+  {
+    "id": "CON-005",
+    "name": "Deepak Chawla",
+    "companyName": "Kalinga Mineral Traders",
+    "designation": "Regional Sales Lead",
+    "email": "deepak@kalingaminerals.in",
+    "phone": "+91-9937055667",
+    "city": "Bhubaneswar",
+    "type": "Supplier",
+    "status": "Inactive"
+  },
+  {
+    "id": "CON-006",
+    "name": "Kavita Iyer",
+    "companyName": "Metro Civil Works Pvt Ltd",
+    "designation": "Chief Engineer",
+    "email": "kavita@metrocivil.co.in",
+    "phone": "+91-9840077889",
+    "city": "Chennai",
+    "type": "Client",
+    "status": "Active"
+  }
+]

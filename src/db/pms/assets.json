@@ -1,0 +1,52 @@
+[
+  {
+    "id": "AST-001",
+    "name": "Rotary Kiln Unit #2",
+    "assetCode": "EQP-KLN-02",
+    "category": "Heavy Machinery",
+    "location": "Raipur Plant",
+    "assignedTeam": "Production Ops",
+    "purchaseValue": 48000000,
+    "status": "Active"
+  },
+  {
+    "id": "AST-002",
+    "name": "Automated Cement Bagging Line",
+    "assetCode": "EQP-BAG-04",
+    "category": "Packaging",
+    "location": "Vadodara Fulfillment",
+    "assignedTeam": "Packaging Team",
+    "purchaseValue": 12500000,
+    "status": "Active"
+  },
+  {
+    "id": "AST-003",
+    "name": "Bulk Silo Loader Crane",
+    "assetCode": "EQP-CRN-07",
+    "category": "Material Handling",
+    "location": "Ahmedabad Hub",
+    "assignedTeam": "Logistics Crew",
+    "purchaseValue": 8500000,
+    "status": "Maintenance"
+  },
+  {
+    "id": "AST-004",
+    "name": "XRF Cement Quality Analyzer",
+    "assetCode": "LAB-XRF-01",
+    "category": "Lab Equipment",
+    "location": "Raipur QC Lab",
+    "assignedTeam": "Quality Control",
+    "purchaseValue": 6200000,
+    "status": "Active"
+  },
+  {
+    "id": "AST-005",
+    "name": "Forklift Fleet (5x Electric)",
+    "assetCode": "FLT-FRK-05",
+    "category": "Warehouse Fleet",
+    "location": "Bilaspur Warehouse",
+    "assignedTeam": "Warehouse Ops",
+    "purchaseValue": 4500000,
+    "status": "Active"
+  }
+]
