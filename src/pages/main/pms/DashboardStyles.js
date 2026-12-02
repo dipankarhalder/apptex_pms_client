@@ -95,6 +95,127 @@ export const EqualColGrid = styled.div`
   }
 `;
 
+export const TwoOneGrid = styled.div`
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+
+  @media (max-width: 1120px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+export const OneTwoGrid = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 16px;
+
+  @media (max-width: 1120px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+export const ThreeColGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: 1180px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+export const ModuleBanner = styled.div`
+  border-radius: 12px;
+  padding: 20px 24px;
+  background: ${({ $gradient }) =>
+    $gradient || "linear-gradient(135deg, #0d59c3 0%, #0f7a82 100%)"};
+  color: ${({ theme }) => theme.colors.white};
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: ${({ theme }) => theme.colors.shadow2};
+
+  .banner-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    span {
+      ${fontSize("11px")}
+      ${fontWeight("600")}
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+    }
+
+    h2 {
+      ${fontSize("20px")}
+      ${fontWeight("700")}
+      color: #ffffff;
+    }
+
+    p {
+      ${fontSize("12px")}
+      opacity: 0.9;
+      margin: 0;
+    }
+  }
+
+  .banner-metrics {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .banner-stat {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 8px;
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    strong {
+      ${fontSize("16px")}
+      ${fontWeight("700")}
+      color: #ffffff;
+    }
+
+    small {
+      ${fontSize("10.5px")}
+      opacity: 0.88;
+    }
+  }
+`;
+
+export const SeriesLegend = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    ${fontSize("11px")}
+    ${fontWeight("500")}
+    color: ${({ theme }) => theme.colors.gray40};
+
+    i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+  }
+`;
+
 export const Panel = styled.div`
   background: ${({ theme }) => theme.colors.white};
   border: 1px solid ${({ theme }) => theme.colors.gray90};

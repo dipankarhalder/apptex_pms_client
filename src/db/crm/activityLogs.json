@@ -1,0 +1,32 @@
+[
+  {
+    "id": "CLOG-001",
+    "channel": "Call",
+    "contactName": "Mohammed Faisal",
+    "companyName": "Mega Constructions",
+    "summary": "Discussed tender delivery schedule & bank guarantee",
+    "owner": "Sales-Ajay",
+    "loggedAt": "2026-02-21",
+    "status": "Completed"
+  },
+  {
+    "id": "CLOG-002",
+    "channel": "Email",
+    "contactName": "Anita Sharma",
+    "companyName": "Urban Projects Ltd",
+    "summary": "Shared revised quotation QT-2026-402 with freight terms",
+    "owner": "Sales-Neha",
+    "loggedAt": "2026-02-20",
+    "status": "Completed"
+  },
+  {
+    "id": "CLOG-003",
+    "channel": "Meeting",
+    "contactName": "Suresh Patel",
+    "companyName": "Patel Infrastructure Group",
+    "summary": "Quarterly account review and annual contract renewal",
+    "owner": "Sales-Rahul",
+    "loggedAt": "2026-02-24",
+    "status": "Scheduled"
+  }
+]

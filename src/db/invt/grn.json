@@ -1,0 +1,38 @@
+[
+  {
+    "id": "GRN-001",
+    "grnNumber": "GRN-RPR-2026-01",
+    "poNumber": "PO-RPR-2026-01",
+    "supplierName": "Kalinga Mineral Traders",
+    "productName": "High Grade Limestone",
+    "receivedQuantity": "5,000 Ton",
+    "warehouse": "Raipur Central Distribution Warehouse",
+    "zone": "Inbound",
+    "receivedDate": "2026-02-21",
+    "status": "Verified"
+  },
+  {
+    "id": "GRN-002",
+    "grnNumber": "GRN-VAD-2026-02",
+    "poNumber": "PO-VAD-2026-03",
+    "supplierName": "Vindhya Packaging Solutions",
+    "productName": "50kg HDPE Laminated Bags",
+    "receivedQuantity": "120,000 Units",
+    "warehouse": "Vadodara Fulfillment Warehouse",
+    "zone": "Packaging",
+    "receivedDate": "2026-02-22",
+    "status": "Verified"
+  },
+  {
+    "id": "GRN-003",
+    "grnNumber": "GRN-BSP-2026-03",
+    "poNumber": "PO-BSP-2026-02",
+    "supplierName": "Rajasthan Gypsum Extracts Ltd",
+    "productName": "Mineral Gypsum",
+    "receivedQuantity": "1,200 Ton",
+    "warehouse": "Bilaspur Bulk Storage Warehouse",
+    "zone": "Receiving",
+    "receivedDate": "2026-02-24",
+    "status": "Pending QC"
+  }
+]

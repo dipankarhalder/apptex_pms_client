@@ -8,10 +8,12 @@ import {
   User,
   Reports,
   Billings,
+  Schedules,
 } from "../../components/common/Icons";
 
 export const useHrMenus = () => {
   const { isUsername } = useAuthStore();
+  const base = `/${isUsername}/hr`;
 
   return [
     {
@@ -22,19 +24,19 @@ export const useHrMenus = () => {
           id: 1,
           icon: Dashboard,
           label: "Overview",
-          path: `/${isUsername}/hr`,
+          path: base,
         },
-        // {
-        //   id: 2,
-        //   icon: User,
-        //   label: "Shifting Details",
-        //   path: `/${isUsername}/hr/${paths.hrshifting}`,
-        // },
+        {
+          id: 2,
+          icon: Schedules,
+          label: "Shift Details",
+          path: `${base}/${paths.hrshifting}`,
+        },
         {
           id: 3,
           icon: User,
           label: "Holiday Lists",
-          path: `/${isUsername}/hr/${paths.hrholiday}`,
+          path: `${base}/${paths.hrholiday}`,
         },
       ],
     },
@@ -43,16 +45,22 @@ export const useHrMenus = () => {
       label: "Manage Processes",
       children: [
         {
+          id: 0,
+          icon: User,
+          label: "Recruitment",
+          path: `${base}/${paths.hrRecruitment}`,
+        },
+        {
           id: 1,
           icon: Products,
           label: "On-boarding Process",
-          path: `/${isUsername}/hr/${paths.hronboard}`,
+          path: `${base}/${paths.hronboard}`,
         },
         {
           id: 2,
           icon: Project,
           label: "Off-boarding Process",
-          path: `/${isUsername}/hr/${paths.hroffboard}`,
+          path: `${base}/${paths.hroffboard}`,
         },
       ],
     },
@@ -64,55 +72,67 @@ export const useHrMenus = () => {
           id: 1,
           icon: Project,
           label: "Employee Records",
-          path: `/${isUsername}/hr/${paths.hremployee}`,
+          path: `${base}/${paths.hremployee}`,
         },
         {
           id: 2,
           icon: Rreturn,
           label: "Attendance Info",
-          path: `/${isUsername}/hr/${paths.hrattendance}`,
+          path: `${base}/${paths.hrattendance}`,
         },
-        // {
-        //   id: 3,
-        //   icon: User,
-        //   label: "Leaves Info",
-        //   path: `/${isUsername}/hr/${paths.hrleaves}`,
-        // },
+        {
+          id: 3,
+          icon: User,
+          label: "Leaves Info",
+          path: `${base}/${paths.hrleaves}`,
+        },
+        {
+          id: 4,
+          icon: Reports,
+          label: "Performance Reviews",
+          path: `${base}/${paths.hrReviews}`,
+        },
       ],
     },
     {
       id: 4,
-      label: "Manage Salary",
+      label: "Manage Salary & Claims",
       children: [
         {
           id: 1,
           icon: Billings,
           label: "Salary Details",
-          path: `/${isUsername}/hr/${paths.hrsalary}`,
+          path: `${base}/${paths.hrsalary}`,
         },
-        // {
-        //   id: 2,
-        //   icon: Reports,
-        //   label: "Provident Fund",
-        //   path: `/${isUsername}/hr/${paths.hrprovident}`,
-        // },
+        {
+          id: 2,
+          icon: Reports,
+          label: "Provident Fund",
+          path: `${base}/${paths.hrprovident}`,
+        },
+        {
+          id: 3,
+          icon: Billings,
+          label: "Expense Claims",
+          path: `${base}/${paths.hrExpenses}`,
+        },
       ],
     },
     {
       id: 5,
-      label: "Manage Insurence",
+      label: "Manage Insurance & Tax",
       children: [
-        // {
-        //   id: 1,
-        //   icon: Reports,
-        //   label: "Taxes",
-        //   path: `/${isUsername}/hr/${paths.hrtax}`,
-        // },
+        {
+          id: 1,
+          icon: Reports,
+          label: "Taxes",
+          path: `${base}/${paths.hrtax}`,
+        },
         {
           id: 2,
           icon: Reports,
-          label: "Insurence Records",
-          path: `/${isUsername}/hr/${paths.hrinsurence}`,
+          label: "Insurance Records",
+          path: `${base}/${paths.hrinsurence}`,
         },
       ],
     },
@@ -124,13 +144,13 @@ export const useHrMenus = () => {
           id: 1,
           icon: Billings,
           label: "Paid Training",
-          path: `/${isUsername}/hr/${paths.hrtraining}`,
+          path: `${base}/${paths.hrtraining}`,
         },
         {
           id: 2,
           icon: Reports,
           label: "Non-Paid Training",
-          path: `/${isUsername}/hr/${paths.hrnonpaidtraining}`,
+          path: `${base}/${paths.hrnonpaidtraining}`,
         },
       ],
     },

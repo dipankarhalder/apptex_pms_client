@@ -1,0 +1,46 @@
+[
+  {
+    "id": "PAY-2026-01",
+    "referenceCode": "SET-AP-2026-01",
+    "type": "Payable (PO)",
+    "partyName": "Kalinga Mineral Traders",
+    "orderNumber": "PO-RPR-2026-01",
+    "amount": 2250000,
+    "paymentMode": "RTGS",
+    "dueDate": "2026-03-05",
+    "status": "Scheduled"
+  },
+  {
+    "id": "PAY-2026-02",
+    "referenceCode": "SET-AR-2026-02",
+    "type": "Receivable (SO)",
+    "partyName": "Patel Infrastructure Group",
+    "orderNumber": "SO-2026-101",
+    "amount": 10000000,
+    "paymentMode": "NEFT",
+    "dueDate": "2026-03-02",
+    "status": "Settled"
+  },
+  {
+    "id": "PAY-2026-03",
+    "referenceCode": "SET-AP-2026-03",
+    "type": "Payable (PO)",
+    "partyName": "Vindhya Packaging Solutions",
+    "orderNumber": "PO-VAD-2026-03",
+    "amount": 960000,
+    "paymentMode": "RTGS",
+    "dueDate": "2026-02-28",
+    "status": "Settled"
+  },
+  {
+    "id": "PAY-2026-04",
+    "referenceCode": "SET-AR-2026-04",
+    "type": "Receivable (SO)",
+    "partyName": "Mega Constructions",
+    "orderNumber": "SO-2026-102",
+    "amount": 6120000,
+    "paymentMode": "LC / Bank Transfer",
+    "dueDate": "2026-03-15",
+    "status": "Pending"
+  }
+]

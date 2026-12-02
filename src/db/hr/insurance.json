@@ -1,0 +1,38 @@
+[
+  {
+    "id": "INS-001",
+    "policyNumber": "GRP-MED-2026-01",
+    "employeeId": "EMP001",
+    "employeeName": "Rahul Sharma",
+    "provider": "Star Health Corporate",
+    "planType": "Family Floater",
+    "coverageAmount": 500000,
+    "premiumAnnual": 14500,
+    "validUntil": "2027-03-31",
+    "status": "Active"
+  },
+  {
+    "id": "INS-002",
+    "policyNumber": "GRP-MED-2026-02",
+    "employeeId": "EMP002",
+    "employeeName": "Priya Patel",
+    "provider": "ICICI Lombard Group",
+    "planType": "Individual + Parents",
+    "coverageAmount": 750000,
+    "premiumAnnual": 19200,
+    "validUntil": "2027-03-31",
+    "status": "Active"
+  },
+  {
+    "id": "INS-003",
+    "policyNumber": "GRP-ACC-2026-03",
+    "employeeId": "EMP003",
+    "employeeName": "Vikram Singh",
+    "provider": "New India Assurance",
+    "planType": "Industrial Accident Cover",
+    "coverageAmount": 1000000,
+    "premiumAnnual": 11000,
+    "validUntil": "2026-12-31",
+    "status": "Active"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "LED-001",
+    "entryCode": "FIN-2026-041",
+    "accountName": "Raw Material Procurement (Limestone)",
+    "category": "Expense",
+    "department": "Procurement",
+    "entryDate": "2026-02-18",
+    "amount": 2250000,
+    "gstAmount": 405000,
+    "status": "Posted"
+  },
+  {
+    "id": "LED-002",
+    "entryCode": "FIN-2026-042",
+    "accountName": "Bulk OPC Supply — Patel Group",
+    "category": "Revenue",
+    "department": "Sales & Dispatch",
+    "entryDate": "2026-02-19",
+    "amount": 10200000,
+    "gstAmount": 1836000,
+    "status": "Reconciled"
+  },
+  {
+    "id": "LED-003",
+    "entryCode": "FIN-2026-043",
+    "accountName": "Kiln Maintenance & Freight",
+    "category": "Expense",
+    "department": "Operations",
+    "entryDate": "2026-02-20",
+    "amount": 640000,
+    "gstAmount": 115200,
+    "status": "Pending"
+  }
+]

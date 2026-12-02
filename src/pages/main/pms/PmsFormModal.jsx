@@ -143,7 +143,13 @@ export const PmsFormModal = ({
 
   return (
     <PmsFormModalContent
-      key={initialValues?.id || "create"}
+      key={
+        initialValues?.id ||
+        initialValues?.employeeId ||
+        initialValues?.date ||
+        initialValues?.code ||
+        "create"
+      }
       title={title}
       fields={fields}
       initialValues={initialValues}

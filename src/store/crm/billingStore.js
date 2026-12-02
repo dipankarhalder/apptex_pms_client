@@ -41,11 +41,12 @@ export const useBillingStore = create(
       updateBilling: (invoiceId, updatedData) => {
         set({
           billings: get().billings.map((billing) =>
-            billing.invoiceId === invoiceId
+            billing.id === invoiceId || billing.invoiceId === invoiceId
               ? { ...billing, ...updatedData }
               : billing,
           ),
           selectedBilling:
+            get().selectedBilling?.id === invoiceId ||
             get().selectedBilling?.invoiceId === invoiceId
               ? { ...get().selectedBilling, ...updatedData }
               : get().selectedBilling,
@@ -55,9 +56,11 @@ export const useBillingStore = create(
       deleteBilling: (invoiceId) => {
         set({
           billings: get().billings.filter(
-            (billing) => billing.invoiceId !== invoiceId,
+            (billing) =>
+              billing.id !== invoiceId && billing.invoiceId !== invoiceId,
           ),
           selectedBilling:
+            get().selectedBilling?.id === invoiceId ||
             get().selectedBilling?.invoiceId === invoiceId
               ? null
               : get().selectedBilling,

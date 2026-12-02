@@ -1,32 +1,36 @@
 import { Link } from "react-router-dom";
 import { PmsPagesWithBreadcrumb } from "../pms/PmsPagesWithBreadcrumb";
-import { VerticalBarChart, PieDonutChart } from "../pms/PmsCharts";
+import {
+  RadialGaugeCluster,
+  GroupedBarChart,
+  HorizontalBarChart,
+  PieDonutChart,
+} from "../pms/PmsCharts";
 import {
   DashboardWrap,
-  KpiGrid,
-  KpiCard,
-  IconBox,
+  ModuleBanner,
+  TwoOneGrid,
   EqualColGrid,
   Panel,
   PanelHeader,
+  SeriesLegend,
   FeedList,
   FeedItem,
   MiniBadge,
   formatCompactINR,
   formatINR,
 } from "../pms/DashboardStyles";
-import {
-  Dashboard,
-  Teams,
-  User,
-  Billings,
-  Project,
-} from "../../../components/common/Icons";
+import { Dashboard, Teams } from "../../../components/common/Icons";
 import { useAuthStore } from "../../../store/authStore";
 import { useEmployeeStore } from "../../../store/hr/employeeStore";
 import { useSalaryStore } from "../../../store/hr/salaryStore";
 import { useOnboardingStore } from "../../../store/hr/onboardingStore";
 import { useHolidayStore } from "../../../store/hr/holidayStore";
+import {
+  useHrRecruitmentStore,
+  useHrReviewStore,
+  useHrExpenseStore,
+} from "../../../store/hr/hrExtraStores";
 import { paths } from "../../../config/paths";
 
 export const HrDashboard = () => {
@@ -37,8 +41,36 @@ export const HrDashboard = () => {
   const salaries = useSalaryStore((s) => s.salaries);
   const onboardingList = useOnboardingStore((s) => s.onboardingList);
   const holidays = useHolidayStore((s) => s.holidays);
+  const jobs = useHrRecruitmentStore((s) => s.items);
+  const reviews = useHrReviewStore((s) => s.items);
+  const expenses = useHrExpenseStore((s) => s.items);
 
-  const totalPayroll = salaries.reduce((s, sal) => s + Number(sal.netSalary || 0), 0);
+  const totalNetPayroll = salaries.reduce(
+    (s, sal) => s + Number(sal.netSalary || 0),
+    0,
+  );
+  const totalGrossPayroll = salaries.reduce(
+    (s, sal) => s + Number(sal.grossSalary || 0),
+    0,
+  );
+  const pendingClaimsTotal = expenses
+    .filter((e) => e.status === "Pending")
+    .reduce((s, e) => s + Number(e.amount || 0), 0);
+
+  const deptPayroll = salaries.reduce((acc, sal) => {
+    const dept = sal.department || "General";
+    if (!acc[dept]) acc[dept] = { gross: 0, net: 0 };
+    acc[dept].gross += Number(sal.grossSalary || 0);
+    acc[dept].net += Number(sal.netSalary || 0);
+    return acc;
+  }, {});
+
+  const payrollPairs = Object.entries(deptPayroll).map(([dept, vals]) => ({
+    label: dept,
+    shortLabel: dept.length > 9 ? `${dept.slice(0, 8)}…` : dept,
+    primary: vals.gross,
+    secondary: vals.net,
+  }));
 
   const deptCounts = employees.reduce((acc, emp) => {
     const dept = emp.jobInfo?.department || "General";
@@ -46,105 +78,159 @@ export const HrDashboard = () => {
     return acc;
   }, {});
 
-  const deptBars = Object.entries(deptCounts).map(([dept, count], idx) => ({
-    label: dept,
-    shortLabel: dept.length > 10 ? `${dept.slice(0, 9)}…` : dept,
-    value: count,
-    color: ["#0d59c3", "#078029", "#8a38ba", "#e95409", "#0f7a82"][idx % 5],
+  const deptBars = Object.entries(deptCounts).map(([label, value], idx) => ({
+    label,
+    value,
+    extra: "employees",
+    color: ["#be123c", "#0d59c3", "#078029", "#8a38ba", "#e95409"][idx % 5],
   }));
 
-  const onboardStatusCounts = onboardingList.reduce((acc, item) => {
-    const st = item.onboardingStatus || "In Progress";
-    acc[st] = (acc[st] || 0) + 1;
-    return acc;
-  }, {});
+  const onboardCompleted = onboardingList.filter(
+    (o) => o.onboardingStatus === "Completed",
+  ).length;
+  const onboardPct = onboardingList.length
+    ? Math.round((onboardCompleted / onboardingList.length) * 100)
+    : 0;
+  const avgProdScore = reviews.length
+    ? Math.round(
+        reviews.reduce((s, r) => s + Number(r.productivityScore || 0), 0) /
+          reviews.length,
+      )
+    : 85;
+  const completedReviews = reviews.filter(
+    (r) => r.status === "Completed",
+  ).length;
+  const reviewPct = reviews.length
+    ? Math.round((completedReviews / reviews.length) * 100)
+    : 0;
 
   const onboardSlices = [
-    { label: "Completed", value: onboardStatusCounts["Completed"] || 0, color: "#078029" },
-    { label: "In Progress", value: onboardStatusCounts["In Progress"] || 0, color: "#0d59c3" },
-    { label: "On Hold", value: onboardStatusCounts["On Hold"] || 0, color: "#e95409" },
-    { label: "Rejected", value: onboardStatusCounts["Rejected"] || 0, color: "#cc2b2f" },
+    {
+      label: "Completed",
+      value: onboardCompleted,
+      color: "#078029",
+    },
+    {
+      label: "In Progress",
+      value: onboardingList.filter((o) => o.onboardingStatus === "In Progress")
+        .length,
+      color: "#0d59c3",
+    },
+    {
+      label: "On Hold",
+      value: onboardingList.filter((o) => o.onboardingStatus === "On Hold")
+        .length,
+      color: "#e95409",
+    },
+    {
+      label: "Rejected",
+      value: onboardingList.filter((o) => o.onboardingStatus === "Rejected")
+        .length,
+      color: "#cc2b2f",
+    },
   ];
 
   const breadcrumbs = [
-    { label: "Dashboard", icon: <Dashboard />, to: `/${isUsername}` },
+    { label: "Overview", icon: <Dashboard />, to: `/${isUsername}` },
     { label: "HR", icon: <Teams />, to: base },
   ];
 
   return (
     <PmsPagesWithBreadcrumb
-      title="HR Overview & Workforce Analytics"
+      title="HR Workforce Pulse & Payroll Analytics"
       breadcrumbs={breadcrumbs}
     >
       <DashboardWrap>
-        <KpiGrid>
-          <KpiCard>
-            <div className="kpi-top">
-              <span>Total Employees</span>
-              <IconBox $bg="#c7ebff" $color="#0d59c3">
-                <User />
-              </IconBox>
+        <ModuleBanner $gradient="linear-gradient(135deg, #be123c 0%, #d97706 100%)">
+          <div className="banner-copy">
+            <span>Human Resources & Talent Operations</span>
+            <h2>Workforce Productivity, Payroll & Hiring</h2>
+            <p>
+              {employees.length} employees across {Object.keys(deptCounts).length}{" "}
+              departments • {jobs.length} open requisitions • {holidays.length}{" "}
+              holidays
+            </p>
+          </div>
+          <div className="banner-metrics">
+            <div className="banner-stat">
+              <strong>{formatCompactINR(totalNetPayroll)}</strong>
+              <small>Monthly Net Payroll</small>
             </div>
-            <div className="kpi-value">{employees.length}</div>
-            <div className="kpi-sub">
-              <strong>{Object.keys(deptCounts).length} departments</strong> active
+            <div className="banner-stat">
+              <strong>{avgProdScore}%</strong>
+              <small>Avg Productivity</small>
             </div>
-          </KpiCard>
+            <div className="banner-stat">
+              <strong>{formatCompactINR(pendingClaimsTotal)}</strong>
+              <small>Pending Claims</small>
+            </div>
+          </div>
+        </ModuleBanner>
 
-          <KpiCard>
-            <div className="kpi-top">
-              <span>Monthly Net Payroll</span>
-              <IconBox $bg="#d8ffda" $color="#078029">
-                <Billings />
-              </IconBox>
-            </div>
-            <div className="kpi-value">{formatCompactINR(totalPayroll)}</div>
-            <div className="kpi-sub">
-              <strong>{salaries.length} payroll</strong> records processed
-            </div>
-          </KpiCard>
+        <Panel>
+          <PanelHeader>
+            <h3>Workforce Readiness & Appraisal Health (Radial Gauges)</h3>
+            <Link to={`${base}/${paths.hrReviews}`}>Performance reviews</Link>
+          </PanelHeader>
+          <RadialGaugeCluster
+            gauges={[
+              {
+                label: "Productivity Avg",
+                percent: avgProdScore,
+                sub: `${reviews.length} reviews`,
+                color: "#be123c",
+              },
+              {
+                label: "Onboarding Done",
+                percent: onboardPct,
+                sub: `${onboardCompleted}/${onboardingList.length} onboarded`,
+                color: "#078029",
+              },
+              {
+                label: "Appraisal Cycle",
+                percent: reviewPct,
+                sub: `${completedReviews}/${reviews.length} closed`,
+                color: "#0d59c3",
+              },
+              {
+                label: "Net/Gross Ratio",
+                percent: totalGrossPayroll
+                  ? Math.round((totalNetPayroll / totalGrossPayroll) * 100)
+                  : 0,
+                sub: formatCompactINR(totalNetPayroll),
+                color: "#d97706",
+              },
+            ]}
+          />
+        </Panel>
 
-          <KpiCard>
-            <div className="kpi-top">
-              <span>Onboarding Pipeline</span>
-              <IconBox $bg="#f8dbff" $color="#651c95">
-                <Project />
-              </IconBox>
-            </div>
-            <div className="kpi-value">{onboardingList.length}</div>
-            <div className="kpi-sub">
-              <strong>{onboardStatusCounts["Completed"] || 0} completed</strong> •{" "}
-              {onboardStatusCounts["On Hold"] || 0} on hold
-            </div>
-          </KpiCard>
-
-          <KpiCard>
-            <div className="kpi-top">
-              <span>Annual Holidays</span>
-              <IconBox $bg="#ffe1c7" $color="#c54505">
-                <Teams />
-              </IconBox>
-            </div>
-            <div className="kpi-value">{holidays.length}</div>
-            <div className="kpi-sub">
-              <strong>Calendar 2026</strong> holiday schedule
-            </div>
-          </KpiCard>
-        </KpiGrid>
-
-        <EqualColGrid>
+        <TwoOneGrid>
           <Panel>
             <PanelHeader>
-              <h3>Employees by Department</h3>
-              <Link to={`${base}/${paths.hremployee}`}>View employees</Link>
+              <h3>Gross vs Net Payroll by Department (Grouped Bar)</h3>
+              <SeriesLegend>
+                <span>
+                  <i style={{ background: "#d97706" }} /> Gross Salary
+                </span>
+                <span>
+                  <i style={{ background: "#078029" }} /> Net Salary
+                </span>
+              </SeriesLegend>
             </PanelHeader>
-            <VerticalBarChart data={deptBars} />
+            <GroupedBarChart
+              data={payrollPairs}
+              primaryLabel="Gross"
+              secondaryLabel="Net"
+              primaryColor="#d97706"
+              secondaryColor="#078029"
+              formatValue={formatCompactINR}
+            />
           </Panel>
 
           <Panel>
             <PanelHeader>
-              <h3>Onboarding Status</h3>
-              <Link to={`${base}/${paths.hronboard}`}>View onboarding</Link>
+              <h3>Onboarding Breakdown</h3>
+              <Link to={`${base}/${paths.hronboard}`}>Manage</Link>
             </PanelHeader>
             <PieDonutChart
               slices={onboardSlices}
@@ -153,45 +239,58 @@ export const HrDashboard = () => {
               centerLabel="Candidates"
             />
           </Panel>
-        </EqualColGrid>
+        </TwoOneGrid>
 
-        <Panel>
-          <PanelHeader>
-            <h3>Upcoming Holidays & Payroll Snapshot</h3>
-            <Link to={`${base}/${paths.hrsalary}`}>View salaries</Link>
-          </PanelHeader>
-          <EqualColGrid>
-            <FeedList>
-              {holidays.slice(0, 3).map((h) => (
-                <FeedItem key={`${h.date}-${h.name}`}>
-                  <div className="feed-main">
-                    <strong>{h.name}</strong>
-                    <span>
-                      {h.day} • {h.date}
-                    </span>
-                  </div>
-                  <MiniBadge $tone="info">{h.type}</MiniBadge>
-                </FeedItem>
-              ))}
-            </FeedList>
+        <EqualColGrid>
+          <Panel>
+            <PanelHeader>
+              <h3>Headcount by Department (Horizontal Bar)</h3>
+              <Link to={`${base}/${paths.hremployee}`}>All employees</Link>
+            </PanelHeader>
+            <HorizontalBarChart data={deptBars} />
+          </Panel>
 
+          <Panel>
+            <PanelHeader>
+              <h3>Open Requisitions & Expense Claims</h3>
+              <Link to={`${base}/${paths.hrRecruitment}`}>Hiring board</Link>
+            </PanelHeader>
             <FeedList>
-              {salaries.slice(0, 3).map((sal) => (
-                <FeedItem key={sal.employeeId}>
+              {jobs.slice(0, 2).map((j) => (
+                <FeedItem key={j.id}>
                   <div className="feed-main">
                     <strong>
-                      {sal.name} ({sal.employeeId})
+                      {j.jobCode} — {j.jobTitle}
                     </strong>
                     <span>
-                      {sal.department} • Net {formatINR(sal.netSalary)}
+                      {j.department} • {j.location} • {j.applicants} applicants
                     </span>
                   </div>
-                  <MiniBadge $tone="good">{sal.status}</MiniBadge>
+                  <MiniBadge $tone={j.status === "Open" ? "info" : "good"}>
+                    {j.status}
+                  </MiniBadge>
+                </FeedItem>
+              ))}
+              {expenses.slice(0, 2).map((e) => (
+                <FeedItem key={e.id}>
+                  <div className="feed-main">
+                    <strong>
+                      {e.claimCode} — {e.employeeName}
+                    </strong>
+                    <span>
+                      {e.category} • {formatINR(e.amount)}
+                    </span>
+                  </div>
+                  <MiniBadge
+                    $tone={e.status === "Reimbursed" ? "good" : "warn"}
+                  >
+                    {e.status}
+                  </MiniBadge>
                 </FeedItem>
               ))}
             </FeedList>
-          </EqualColGrid>
-        </Panel>
+          </Panel>
+        </EqualColGrid>
       </DashboardWrap>
     </PmsPagesWithBreadcrumb>
   );

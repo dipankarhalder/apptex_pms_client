@@ -1,6 +1,7 @@
 import {
   Edit,
   Delete,
+  View,
   Uarrow,
   Darrow,
   Larrow,
@@ -8,7 +9,7 @@ import {
 import { SortHeader } from "../../../../shared/SortHeader";
 import { AppNameColumnHeading, AppStatusPtag, AppShiftStatus } from "./styles";
 
-export const createEmployeeColumns = ({ onEdit, onDelete }) => [
+export const createEmployeeColumns = ({ onView, onEdit, onDelete }) => [
   {
     id: "select",
     header: ({ table }) => (
@@ -116,15 +117,26 @@ export const createEmployeeColumns = ({ onEdit, onDelete }) => [
     header: "Action",
     cell: ({ row }) => (
       <div className="app_table_row_btns">
+        {onView && (
+          <button
+            className="app_table_view_btn"
+            onClick={() => onView(row.original.jobInfo.employeeId)}
+            title="View details"
+          >
+            <View />
+          </button>
+        )}
         <button
           className="app_table_edit_btn"
           onClick={() => onEdit(row.original.jobInfo.employeeId)}
+          title="Edit"
         >
           <Edit />
         </button>
         <button
           className="app_table_delete_btn"
           onClick={() => onDelete(row.original.jobInfo.employeeId)}
+          title="Delete"
         >
           <Delete />
         </button>

@@ -1,27 +1,26 @@
 import { Link } from "react-router-dom";
 import { PmsPagesWithBreadcrumb } from "../pms/PmsPagesWithBreadcrumb";
-import { VerticalBarChart, PieDonutChart } from "../pms/PmsCharts";
+import {
+  GroupedBarChart,
+  HorizontalBarChart,
+  PieDonutChart,
+  RadialGaugeCluster,
+} from "../pms/PmsCharts";
 import {
   DashboardWrap,
-  KpiGrid,
-  KpiCard,
-  IconBox,
+  ModuleBanner,
+  TwoOneGrid,
   EqualColGrid,
   Panel,
   PanelHeader,
+  SeriesLegend,
   FeedList,
   FeedItem,
   MiniBadge,
   formatCompactINR,
+  formatINR,
 } from "../pms/DashboardStyles";
-import {
-  Dashboard,
-  ErpSystem,
-  Products,
-  Vendors,
-  Teams,
-  Tracking,
-} from "../../../components/common/Icons";
+import { Dashboard, ErpSystem } from "../../../components/common/Icons";
 import { useAuthStore } from "../../../store/authStore";
 import { useProductStore } from "../../../store/productStore";
 import {
@@ -29,6 +28,13 @@ import {
   usePmsSupplierStore,
   usePmsTrackingStore,
 } from "../../../store/pms/pmsStores";
+import {
+  useErpPurchaseOrderStore,
+  useErpSalesOrderStore,
+  useErpQcStore,
+  useErpSettlementStore,
+  useErpMaintenanceStore,
+} from "../../../store/erp/erpStores";
 import { paths } from "../../../config/paths";
 
 export const ErpDashboard = () => {
@@ -39,7 +45,20 @@ export const ErpDashboard = () => {
   const vendors = usePmsVendorStore((s) => s.items);
   const suppliers = usePmsSupplierStore((s) => s.items);
   const trackings = usePmsTrackingStore((s) => s.items);
+  const purchaseOrders = useErpPurchaseOrderStore((s) => s.items);
+  const salesOrders = useErpSalesOrderStore((s) => s.items);
+  const qcChecks = useErpQcStore((s) => s.items);
+  const settlements = useErpSettlementStore((s) => s.items);
+  const maintenance = useErpMaintenanceStore((s) => s.items);
 
+  const totalPOValue = purchaseOrders.reduce(
+    (sum, p) => sum + Number(p.totalAmount || p.amount || 0),
+    0,
+  );
+  const totalSOValue = salesOrders.reduce(
+    (sum, s) => sum + Number(s.orderValue || s.amount || 0),
+    0,
+  );
   const totalInventoryValue = products.reduce(
     (sum, p) =>
       sum +
@@ -53,18 +72,39 @@ export const ErpDashboard = () => {
     0,
   );
 
+  const orderPairs = purchaseOrders.slice(0, 4).map((po, idx) => ({
+    label: `Cycle ${idx + 1}`,
+    shortLabel: po.poNumber?.split("-").slice(-1)[0] || `Q${idx + 1}`,
+    primary: Number(po.totalAmount || po.amount || 0),
+    secondary: Number(salesOrders[idx]?.orderValue || salesOrders[idx]?.amount || 0),
+  }));
+
+  const qcPassed = qcChecks.filter((q) => q.status === "Passed").length;
+  const qcRate = qcChecks.length
+    ? Math.round((qcPassed / qcChecks.length) * 100)
+    : 0;
+  const settledCount = settlements.filter(
+    (s) => s.status === "Settled",
+  ).length;
+  const settleRate = settlements.length
+    ? Math.round((settledCount / settlements.length) * 100)
+    : 0;
+  const mntDone = maintenance.filter((m) => m.status === "Completed").length;
+  const mntRate = maintenance.length
+    ? Math.round((mntDone / maintenance.length) * 100)
+    : 0;
+
   const categoryTotals = products.reduce((acc, p) => {
-    const cat = p.category || "OTHER";
-    const val = Number(p.stockQuantity || 0) * Number(p.costPrice || 0);
-    acc[cat] = (acc[cat] || 0) + val;
+    const cat = (p.category || "OTHER").replace("_", " ");
+    acc[cat] =
+      (acc[cat] || 0) + Number(p.stockQuantity || 0) * Number(p.costPrice || 0);
     return acc;
   }, {});
 
-  const categoryBars = Object.entries(categoryTotals).map(([cat, value], i) => ({
-    label: cat.replace("_", " "),
-    shortLabel: cat.split("_")[0],
+  const categoryBars = Object.entries(categoryTotals).map(([label, value], i) => ({
+    label,
     value,
-    color: ["#0d59c3", "#8a38ba", "#078029", "#e95409"][i % 4],
+    color: ["#0d59c3", "#0f7a82", "#8a38ba", "#e95409"][i % 4],
   }));
 
   const shipmentCounts = trackings.reduce((acc, t) => {
@@ -80,90 +120,110 @@ export const ErpDashboard = () => {
   ];
 
   const breadcrumbs = [
-    { label: "Dashboard", icon: <Dashboard />, to: `/${isUsername}` },
+    { label: "Overview", icon: <Dashboard />, to: `/${isUsername}` },
     { label: "ERP", icon: <ErpSystem />, to: base },
   ];
 
   return (
     <PmsPagesWithBreadcrumb
-      title="ERP Overview & Supply Chain Analytics"
+      title="ERP Overview & Supply Chain Telemetry"
       breadcrumbs={breadcrumbs}
     >
       <DashboardWrap>
-        <KpiGrid>
-          <KpiCard>
-            <div className="kpi-top">
-              <span>Stock Valuation</span>
-              <IconBox $bg="#c7ebff" $color="#0d59c3">
-                <Products />
-              </IconBox>
+        <ModuleBanner $gradient="linear-gradient(135deg, #0b4a9f 0%, #0f7a82 100%)">
+          <div className="banner-copy">
+            <span>Enterprise Resource Planning</span>
+            <h2>Procurement, Manufacturing & Quality Command</h2>
+            <p>
+              {vendors.length} vendors • {suppliers.length} bulk raw-material
+              suppliers • {qcChecks.length} XRF/grade inspections
+            </p>
+          </div>
+          <div className="banner-metrics">
+            <div className="banner-stat">
+              <strong>{formatCompactINR(totalPOValue)}</strong>
+              <small>Purchase Orders ({purchaseOrders.length})</small>
             </div>
-            <div className="kpi-value">{formatCompactINR(totalInventoryValue)}</div>
-            <div className="kpi-sub">
-              <strong>{products.length} SKUs</strong> active in catalog
+            <div className="banner-stat">
+              <strong>{formatCompactINR(totalSOValue)}</strong>
+              <small>Sales Orders ({salesOrders.length})</small>
             </div>
-          </KpiCard>
+            <div className="banner-stat">
+              <strong>{formatCompactINR(totalInventoryValue)}</strong>
+              <small>Material Valuation</small>
+            </div>
+          </div>
+        </ModuleBanner>
 
-          <KpiCard>
-            <div className="kpi-top">
-              <span>Registered Vendors</span>
-              <IconBox $bg="#d8ffda" $color="#078029">
-                <Vendors />
-              </IconBox>
-            </div>
-            <div className="kpi-value">{vendors.length}</div>
-            <div className="kpi-sub">
-              <strong>
-                {vendors.filter((v) => v.status === "Active").length} active
-              </strong>{" "}
-              procurement partners
-            </div>
-          </KpiCard>
-
-          <KpiCard>
-            <div className="kpi-top">
-              <span>Raw Material Suppliers</span>
-              <IconBox $bg="#f8dbff" $color="#651c95">
-                <Teams />
-              </IconBox>
-            </div>
-            <div className="kpi-value">{suppliers.length}</div>
-            <div className="kpi-sub">
-              <strong>
-                {suppliers.filter((s) => s.status === "Active").length} active
-              </strong>{" "}
-              bulk suppliers
-            </div>
-          </KpiCard>
-
-          <KpiCard>
-            <div className="kpi-top">
-              <span>Active Shipments</span>
-              <IconBox $bg="#ffe1c7" $color="#c54505">
-                <Tracking />
-              </IconBox>
-            </div>
-            <div className="kpi-value">{trackings.length}</div>
-            <div className="kpi-sub">
-              <strong>{shipmentCounts["In Transit"] || 0} in transit</strong> •{" "}
-              {shipmentCounts["Delayed"] || 0} delayed
-            </div>
-          </KpiCard>
-        </KpiGrid>
-
-        <EqualColGrid>
+        <TwoOneGrid>
           <Panel>
             <PanelHeader>
-              <h3>Inventory Valuation by Category</h3>
-              <Link to={`${base}/${paths.products}`}>View products</Link>
+              <h3>Purchase vs Sales Order Volume (Grouped Bar Chart)</h3>
+              <SeriesLegend>
+                <span>
+                  <i style={{ background: "#0d59c3" }} /> Purchase Orders
+                </span>
+                <span>
+                  <i style={{ background: "#078029" }} /> Sales Orders
+                </span>
+              </SeriesLegend>
             </PanelHeader>
-            <VerticalBarChart data={categoryBars} formatValue={formatCompactINR} />
+            <GroupedBarChart
+              data={orderPairs}
+              primaryLabel="Purchase"
+              secondaryLabel="Sales"
+              primaryColor="#0d59c3"
+              secondaryColor="#078029"
+              formatValue={formatCompactINR}
+            />
           </Panel>
 
           <Panel>
             <PanelHeader>
-              <h3>Shipment Tracking Status</h3>
-              <Link to={`${base}/${paths.trackings}`}>View trackings</Link>
+              <h3>Plant & Compliance Gauges</h3>
+              <Link to={`${base}/${paths.qualityControl}`}>Inspect QC</Link>
+            </PanelHeader>
+            <RadialGaugeCluster
+              gauges={[
+                {
+                  label: "QC Pass Rate",
+                  percent: qcRate,
+                  sub: `${qcPassed}/${qcChecks.length} passed`,
+                  color: "#078029",
+                },
+                {
+                  label: "Settlements",
+                  percent: settleRate,
+                  sub: `${settledCount}/${settlements.length} cleared`,
+                  color: "#0d59c3",
+                },
+                {
+                  label: "Maintenance",
+                  percent: mntRate,
+                  sub: `${mntDone}/${maintenance.length} done`,
+                  color: "#8a38ba",
+                },
+              ]}
+            />
+          </Panel>
+        </TwoOneGrid>
+
+        <EqualColGrid>
+          <Panel>
+            <PanelHeader>
+              <h3>Material Valuation by Category (Horizontal Bar)</h3>
+              <Link to={`${base}/${paths.production}`}>Production / BOM</Link>
+            </PanelHeader>
+            <HorizontalBarChart
+              data={categoryBars}
+              formatValue={formatCompactINR}
+            />
+          </Panel>
+
+          <Panel>
+            <PanelHeader>
+              <h3>Freight & Logistics Breakdown (Donut)</h3>
+              <Link to={`${base}/${paths.salesOrders}`}>View orders</Link>
             </PanelHeader>
             <PieDonutChart
               slices={shipmentSlices}
@@ -174,55 +234,63 @@ export const ErpDashboard = () => {
           </Panel>
         </EqualColGrid>
 
-        <Panel>
-          <PanelHeader>
-            <h3>Recent Dispatches & Top Vendors</h3>
-            <Link to={`${base}/${paths.vendors}`}>Manage vendors</Link>
-          </PanelHeader>
-          <EqualColGrid>
+        <EqualColGrid>
+          <Panel>
+            <PanelHeader>
+              <h3>Recent Quality Control Inspections</h3>
+              <Link to={`${base}/${paths.qualityControl}`}>All QC logs</Link>
+            </PanelHeader>
             <FeedList>
-              {trackings.slice(0, 3).map((t) => (
-                <FeedItem key={t.id}>
+              {qcChecks.slice(0, 4).map((q) => (
+                <FeedItem key={q.id}>
                   <div className="feed-main">
                     <strong>
-                      {t.trackingCode} — {t.productName}
+                      {q.inspectionCode} — {q.productName}
                     </strong>
                     <span>
-                      {t.origin} → {t.destination} ({t.quantity})
+                      {q.standard} • Batch {q.batchCode} • {q.inspector}
                     </span>
                   </div>
                   <MiniBadge
                     $tone={
-                      t.status === "Delivered"
+                      q.status === "Passed"
                         ? "good"
-                        : t.status === "Delayed"
+                        : q.status === "Failed"
                           ? "bad"
-                          : "info"
+                          : "warn"
                     }
                   >
-                    {t.status}
+                    {q.status}
                   </MiniBadge>
                 </FeedItem>
               ))}
             </FeedList>
+          </Panel>
 
+          <Panel>
+            <PanelHeader>
+              <h3>Payments & Settlements Queue</h3>
+              <Link to={`${base}/${paths.settlements}`}>Manage AP/AR</Link>
+            </PanelHeader>
             <FeedList>
-              {vendors.slice(0, 3).map((v) => (
-                <FeedItem key={v.id}>
+              {settlements.slice(0, 4).map((st) => (
+                <FeedItem key={st.id}>
                   <div className="feed-main">
-                    <strong>{v.name}</strong>
+                    <strong>
+                      {st.referenceCode} — {st.partyName}
+                    </strong>
                     <span>
-                      {v.category} • {v.city} • {v.rating}
+                      {st.type} • {formatINR(st.amount)} • Due {st.dueDate}
                     </span>
                   </div>
-                  <MiniBadge $tone={v.status === "Active" ? "good" : "bad"}>
-                    {v.status}
+                  <MiniBadge $tone={st.status === "Settled" ? "good" : "warn"}>
+                    {st.status}
                   </MiniBadge>
                 </FeedItem>
               ))}
             </FeedList>
-          </EqualColGrid>
-        </Panel>
+          </Panel>
+        </EqualColGrid>
       </DashboardWrap>
     </PmsPagesWithBreadcrumb>
   );

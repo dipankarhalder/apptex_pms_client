@@ -102,10 +102,6 @@ const createCompanyColumns = ({ onView, onEdit, onDelete }) => [
     ),
   },
   {
-    accessorKey: "taxId",
-    header: () => <span>Tax ID</span>,
-  },
-  {
     accessorKey: "foundedAt",
     header: () => <span>Founded</span>,
     cell: ({ row }) => {
@@ -113,19 +109,6 @@ const createCompanyColumns = ({ onView, onEdit, onDelete }) => [
       return (
         <span>
           {foundedAt ? moment(foundedAt).format("MMM DD, YYYY") : "-"}
-        </span>
-      );
-    },
-  },
-  {
-    accessorKey: "employeesCount",
-    header: () => <span>Emp Count</span>,
-    cell: ({ row }) => {
-      const value = row.original.employeesCount;
-      if (!value) return <span>-</span>;
-      return (
-        <span>
-          {Number(value).toLocaleString("en-IN")} people{value > 1 ? "s" : ""}
         </span>
       );
     },

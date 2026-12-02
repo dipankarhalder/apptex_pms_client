@@ -12,7 +12,7 @@ export const ErpManagePage = ({
   const { isUsername } = useAuthStore();
   const breadcrumbs = [
     {
-      label: "Dashboard",
+      label: "Overview",
       icon: <Dashboard />,
       to: `/${isUsername}`,
     },

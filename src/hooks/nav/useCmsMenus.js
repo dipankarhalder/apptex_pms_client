@@ -9,10 +9,15 @@ import {
   Reports,
   Settings,
   Billings,
+  Phone,
+  Deals,
+  Notify,
+  Activity,
 } from "../../components/common/Icons";
 
 export const useCmsMenus = () => {
   const { isUsername } = useAuthStore();
+  const base = `/${isUsername}/cms`;
 
   return [
     {
@@ -23,19 +28,19 @@ export const useCmsMenus = () => {
           id: 1,
           icon: Dashboard,
           label: "Overview",
-          path: `/${isUsername}/cms`,
+          path: base,
         },
         {
           id: 2,
           icon: Products,
           label: "Leads Information",
-          path: `/${isUsername}/cms/${paths.leadinfo}`,
+          path: `${base}/${paths.leadinfo}`,
         },
         {
           id: 3,
           icon: Project,
           label: "Leads Assignment",
-          path: `/${isUsername}/cms/${paths.leadassign}`,
+          path: `${base}/${paths.leadassign}`,
         },
       ],
     },
@@ -47,43 +52,73 @@ export const useCmsMenus = () => {
           id: 1,
           icon: Project,
           label: "Follow-up Status",
-          path: `/${isUsername}/cms/${paths.followup}`,
+          path: `${base}/${paths.followup}`,
         },
         {
           id: 2,
           icon: Rreturn,
           label: "Sales Pipeline",
-          path: `/${isUsername}/cms/${paths.pipeline}`,
+          path: `${base}/${paths.pipeline}`,
         },
         {
           id: 3,
+          icon: Deals,
+          label: "Deals",
+          path: `${base}/${paths.deals}`,
+        },
+        {
+          id: 4,
+          icon: Phone,
+          label: "Contacts",
+          path: `${base}/${paths.contacts}`,
+        },
+        {
+          id: 5,
           icon: User,
           label: "Customers",
-          path: `/${isUsername}/cms/${paths.crmcustomers}`,
+          path: `${base}/${paths.crmcustomers}`,
+        },
+        {
+          id: 6,
+          icon: Activity,
+          label: "Activity Logs",
+          path: `${base}/${paths.crmActivityLogs}`,
         },
       ],
     },
     {
       id: 3,
-      label: "Manage Reports",
+      label: "Sales, Support & Reports",
       children: [
         {
-          id: 3,
-          icon: Billings,
-          label: "Billings",
-          path: `/${isUsername}/cms/${paths.crmbilling}`,
-        },
-        {
           id: 1,
-          icon: Reports,
-          label: "Reports",
-          path: `/${isUsername}/cms/${paths.crmreport}`,
+          icon: Billings,
+          label: "Quotations",
+          path: `${base}/${paths.crmQuotations}`,
         },
         {
           id: 2,
+          icon: Billings,
+          label: "Billings",
+          path: `${base}/${paths.crmbilling}`,
+        },
+        {
+          id: 3,
+          icon: Notify,
+          label: "Support Tickets",
+          path: `${base}/${paths.crmTickets}`,
+        },
+        {
+          id: 4,
+          icon: Reports,
+          label: "Reports",
+          path: `${base}/${paths.crmreport}`,
+        },
+        {
+          id: 5,
           icon: Settings,
           label: "Settings",
-          path: `/${isUsername}/cms/${paths.crmsettings}`,
+          path: `${base}/${paths.crmsettings}`,
         },
       ],
     },

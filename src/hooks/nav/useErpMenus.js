@@ -2,12 +2,14 @@ import { useAuthStore } from "../../store/authStore";
 import { paths } from "../../config/paths";
 import {
   Dashboard,
-  Anasysis,
   Products,
-  Rreturn,
   Vendors,
   Teams,
-  Tracking,
+  Invoice,
+  Deals,
+  Billings,
+  Check,
+  Settings,
 } from "../../components/common/Icons";
 
 export const useErpMenus = () => {
@@ -22,53 +24,83 @@ export const useErpMenus = () => {
         {
           id: 1,
           icon: Dashboard,
-          label: "ERP Dashboard",
+          label: "Overview",
           path: base,
-        },
-        {
-          id: 2,
-          icon: Anasysis,
-          label: "ERP Analytics",
-          path: `${base}/analytics`,
         },
       ],
     },
     {
       id: 2,
-      label: "Products",
+      label: "Procurement & Orders",
       children: [
         {
           id: 1,
-          icon: Products,
-          label: "Products",
-          path: `${base}/${paths.products}`,
-        },
-        {
-          id: 2,
-          icon: Rreturn,
-          label: "Returns",
-          path: `${base}/${paths.return}`,
-        },
-        {
-          id: 3,
           icon: Vendors,
           label: "Vendors",
           path: `${base}/${paths.vendors}`,
         },
         {
-          id: 4,
+          id: 2,
           icon: Teams,
           label: "Suppliers",
           path: `${base}/${paths.suppliers}`,
         },
         {
-          id: 5,
-          icon: Tracking,
-          label: "Trackings",
-          path: `${base}/${paths.trackings}`,
+          id: 3,
+          icon: Invoice,
+          label: "Purchase Orders",
+          path: `${base}/${paths.purchaseOrders}`,
         },
         {
-          id: 6,
+          id: 4,
+          icon: Deals,
+          label: "Sales Orders",
+          path: `${base}/${paths.salesOrders}`,
+        },
+      ],
+    },
+    {
+      id: 3,
+      label: "Production & Quality",
+      children: [
+        {
+          id: 1,
+          icon: Products,
+          label: "Production / BOM",
+          path: `${base}/${paths.production}`,
+        },
+        {
+          id: 2,
+          icon: Check,
+          label: "Quality Control",
+          path: `${base}/${paths.qualityControl}`,
+        },
+        {
+          id: 3,
+          icon: Settings,
+          label: "Asset Maintenance",
+          path: `${base}/${paths.maintenance}`,
+        },
+      ],
+    },
+    {
+      id: 4,
+      label: "Finance & Masters",
+      children: [
+        {
+          id: 1,
+          icon: Billings,
+          label: "Settlements",
+          path: `${base}/${paths.settlements}`,
+        },
+        {
+          id: 2,
+          icon: Billings,
+          label: "Finance & Ledger",
+          path: `${base}/${paths.ledger}`,
+        },
+        {
+          id: 3,
           icon: Products,
           label: "Status",
           path: `${base}/${paths.status}`,

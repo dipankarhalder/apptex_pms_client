@@ -1,0 +1,35 @@
+[
+  {
+    "id": "LVE-001",
+    "employeeId": "EMP001",
+    "employeeName": "Rahul Sharma",
+    "leaveType": "Casual Leave",
+    "fromDate": "2026-02-26",
+    "toDate": "2026-02-27",
+    "days": 2,
+    "reason": "Family function",
+    "status": "Approved"
+  },
+  {
+    "id": "LVE-002",
+    "employeeId": "EMP002",
+    "employeeName": "Priya Patel",
+    "leaveType": "Sick Leave",
+    "fromDate": "2026-02-20",
+    "toDate": "2026-02-20",
+    "days": 1,
+    "reason": "Medical checkup",
+    "status": "Approved"
+  },
+  {
+    "id": "LVE-003",
+    "employeeId": "EMP003",
+    "employeeName": "Vikram Singh",
+    "leaveType": "Earned Leave",
+    "fromDate": "2026-03-05",
+    "toDate": "2026-03-08",
+    "days": 4,
+    "reason": "Outstation travel",
+    "status": "Pending"
+  }
+]

@@ -62,14 +62,52 @@ const getTone = (status = "") => {
       "published",
       "regular",
       "read",
+      "passed",
+      "verified",
+      "achieved",
+      "settled",
+      "reconciled",
+      "matched",
+      "resolved",
+      "accepted",
+      "success",
+      "mitigated",
+      "reimbursed",
+      "deposited",
+      "filed",
     ].includes(s)
   ) {
     return "good";
   }
-  if (["inactive", "closed lost", "delayed", "overdue", "unread", "irregular"].includes(s)) {
+  if (
+    [
+      "inactive",
+      "closed lost",
+      "delayed",
+      "overdue",
+      "unread",
+      "irregular",
+      "failed",
+      "rejected",
+      "open",
+    ].includes(s)
+  ) {
     return "bad";
   }
-  if (["pending", "pending review", "maintenance", "processing", "scheduled"].includes(s)) {
+  if (
+    [
+      "pending",
+      "pending review",
+      "pending qc",
+      "maintenance",
+      "processing",
+      "scheduled",
+      "loading",
+      "draft",
+      "on hold",
+      "acknowledged",
+    ].includes(s)
+  ) {
     return "warn";
   }
   return "info";
@@ -101,7 +139,7 @@ const selectCol = () => ({
   enableHiding: false,
 });
 
-const primaryCol = (accessorKey, title) => (onView) => ({
+export const primaryCol = (accessorKey, title) => (onView) => ({
   accessorKey,
   enableSorting: true,
   header: ({ column }) => <SortHeader column={column} title={title} />,
@@ -112,7 +150,7 @@ const primaryCol = (accessorKey, title) => (onView) => ({
   ),
 });
 
-const textCol = (accessorKey, title, sortable = false) => ({
+export const textCol = (accessorKey, title, sortable = false) => ({
   accessorKey,
   enableSorting: sortable,
   header: sortable
@@ -120,7 +158,7 @@ const textCol = (accessorKey, title, sortable = false) => ({
     : () => <span>{title}</span>,
 });
 
-const dateCol = (accessorKey, title) => ({
+export const dateCol = (accessorKey, title) => ({
   accessorKey,
   header: () => <span>{title}</span>,
   cell: ({ row }) => {
@@ -129,13 +167,13 @@ const dateCol = (accessorKey, title) => ({
   },
 });
 
-const moneyCol = (accessorKey, title) => ({
+export const moneyCol = (accessorKey, title) => ({
   accessorKey,
   header: () => <span>{title}</span>,
   cell: ({ row }) => <span>{formatINR(row.original[accessorKey])}</span>,
 });
 
-const statusCol = (accessorKey = "status", title = "Status") => ({
+export const statusCol = (accessorKey = "status", title = "Status") => ({
   accessorKey,
   header: ({ column }) => <SortHeader column={column} title={title} />,
   cell: ({ row }) => {
@@ -144,7 +182,7 @@ const statusCol = (accessorKey = "status", title = "Status") => ({
   },
 });
 
-const actionsCol = ({ onView, onEdit, onDelete }) => ({
+export const actionsCol = ({ onView, onEdit, onDelete }) => ({
   id: "actions",
   header: "Action",
   cell: ({ row }) => (
@@ -177,7 +215,7 @@ const actionsCol = ({ onView, onEdit, onDelete }) => ({
   ),
 });
 
-const buildColumns = (middleCols, handlers) => [
+export const buildColumns = (middleCols, handlers) => [
   selectCol(),
   ...middleCols.map((col) =>
     typeof col === "function" ? col(handlers.onView) : col,
@@ -191,9 +229,7 @@ export const createContactColumns = (handlers) =>
       primaryCol("name", "Name"),
       textCol("companyName", "Company", true),
       textCol("designation", "Role"),
-      textCol("email", "Email"),
       textCol("phone", "Phone"),
-      textCol("city", "City"),
       statusCol(),
     ],
     handlers,
@@ -204,7 +240,6 @@ export const createDealColumns = (handlers) =>
     [
       primaryCol("title", "Deal Title"),
       textCol("clientName", "Client", true),
-      textCol("owner", "Owner"),
       moneyCol("value", "Deal Value"),
       textCol("stage", "Stage", true),
       dateCol("closingDate", "Closing Date"),
@@ -219,7 +254,6 @@ export const createActivityColumns = (handlers) =>
       primaryCol("title", "Activity"),
       textCol("type", "Type", true),
       textCol("assignedTo", "Assigned To"),
-      textCol("relatedEntity", "Reference"),
       dateCol("scheduledDate", "Scheduled"),
       textCol("priority", "Priority", true),
       statusCol(),
@@ -233,9 +267,7 @@ export const createVendorColumns = (handlers) =>
       primaryCol("name", "Vendor Name"),
       textCol("code", "Code", true),
       textCol("category", "Category", true),
-      textCol("contactPerson", "Contact"),
       textCol("phone", "Phone"),
-      textCol("city", "City"),
       textCol("rating", "Rating"),
       statusCol(),
     ],
@@ -249,12 +281,6 @@ export const createSupplierColumns = (handlers) =>
       textCol("code", "Code", true),
       textCol("materialSupplied", "Material"),
       textCol("monthlyCapacity", "Capacity"),
-      {
-        accessorKey: "leadTimeDays",
-        header: () => <span>Lead Time</span>,
-        cell: ({ row }) => <span>{row.original.leadTimeDays} days</span>,
-      },
-      textCol("phone", "Phone"),
       statusCol(),
     ],
     handlers,
@@ -266,10 +292,37 @@ export const createTrackingColumns = (handlers) =>
       primaryCol("trackingCode", "Tracking ID"),
       textCol("productName", "Product", true),
       textCol("quantity", "Quantity"),
-      textCol("origin", "Origin"),
       textCol("destination", "Destination"),
-      textCol("carrier", "Carrier"),
       dateCol("eta", "ETA"),
+      statusCol(),
+    ],
+    handlers,
+  );
+
+export const createProjectColumns = (handlers) =>
+  buildColumns(
+    [
+      primaryCol("name", "Project Name"),
+      textCol("code", "Code", true),
+      textCol("clientName", "Client", true),
+      moneyCol("budget", "Budget"),
+      textCol("progress", "Progress"),
+      statusCol(),
+    ],
+    handlers,
+  );
+
+export const createTimesheetColumns = (handlers) =>
+  buildColumns(
+    [
+      primaryCol("memberName", "Member"),
+      textCol("project", "Project", true),
+      dateCol("logDate", "Date"),
+      {
+        accessorKey: "hoursLogged",
+        header: () => <span>Hours</span>,
+        cell: ({ row }) => <span>{row.original.hoursLogged} hrs</span>,
+      },
       statusCol(),
     ],
     handlers,
@@ -281,7 +334,6 @@ export const createTaskColumns = (handlers) =>
       primaryCol("title", "Task"),
       textCol("project", "Project", true),
       textCol("assignee", "Assignee"),
-      textCol("priority", "Priority", true),
       dateCol("dueDate", "Due Date"),
       statusCol(),
     ],
@@ -292,10 +344,8 @@ export const createAssetColumns = (handlers) =>
   buildColumns(
     [
       primaryCol("name", "Asset Name"),
-      textCol("assetCode", "Asset Code", true),
+      textCol("assetCode", "Code", true),
       textCol("category", "Category", true),
-      textCol("location", "Location"),
-      textCol("assignedTeam", "Team"),
       moneyCol("purchaseValue", "Value"),
       statusCol(),
     ],
@@ -308,8 +358,6 @@ export const createPmsReportColumns = (handlers) =>
       primaryCol("title", "Report Title"),
       textCol("reportType", "Type", true),
       textCol("project", "Project"),
-      textCol("period", "Period"),
-      textCol("generatedBy", "Author"),
       dateCol("generatedAt", "Generated"),
       statusCol(),
     ],
@@ -322,9 +370,8 @@ export const createScheduleColumns = (handlers) =>
       primaryCol("title", "Schedule"),
       textCol("project", "Project", true),
       textCol("owner", "Owner"),
-      dateCol("startDate", "Start Date"),
-      dateCol("endDate", "End Date"),
-      textCol("shift", "Shift"),
+      dateCol("startDate", "Start"),
+      dateCol("endDate", "End"),
       statusCol(),
     ],
     handlers,
@@ -337,8 +384,6 @@ export const createTeamColumns = (handlers) =>
       textCol("lead", "Team Lead", true),
       textCol("department", "Department", true),
       textCol("membersCount", "Members"),
-      textCol("activeProject", "Active Project"),
-      textCol("location", "Location"),
       statusCol(),
     ],
     handlers,
@@ -349,9 +394,7 @@ export const createClientColumns = (handlers) =>
     [
       primaryCol("name", "Client Name"),
       textCol("contactPerson", "Contact"),
-      textCol("email", "Email"),
       textCol("city", "City"),
-      textCol("activeProjects", "Projects"),
       moneyCol("contractValue", "Contract Value"),
       statusCol(),
     ],
@@ -363,8 +406,6 @@ export const createInvoiceColumns = (handlers) =>
     [
       primaryCol("invoiceNumber", "Invoice #"),
       textCol("clientName", "Client", true),
-      textCol("project", "Project"),
-      dateCol("issueDate", "Issued"),
       dateCol("dueDate", "Due Date"),
       moneyCol("amount", "Amount"),
       statusCol(),

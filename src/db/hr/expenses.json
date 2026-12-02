@@ -1,0 +1,32 @@
+[
+  {
+    "id": "EXP-001",
+    "claimCode": "CLM-2026-01",
+    "employeeName": "Nilesh Patel",
+    "category": "Logistics Travel",
+    "description": "Vadodara-Raipur hub inspection travel",
+    "amount": 18500,
+    "submittedDate": "2026-02-19",
+    "status": "Approved"
+  },
+  {
+    "id": "EXP-002",
+    "claimCode": "CLM-2026-02",
+    "employeeName": "Kunal Mehta",
+    "category": "Site Allowance",
+    "description": "Conveyor commissioning lodging & meals",
+    "amount": 9400,
+    "submittedDate": "2026-02-21",
+    "status": "Pending"
+  },
+  {
+    "id": "EXP-003",
+    "claimCode": "CLM-2026-03",
+    "employeeName": "Priya Patel",
+    "category": "Lab Consumables",
+    "description": "XRF sample cups & calibration standards",
+    "amount": 6200,
+    "submittedDate": "2026-02-17",
+    "status": "Reimbursed"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ALOG-001",
+    "actor": "Dipankar Halder",
+    "module": "ERP — Quality Control",
+    "action": "Approved Batch Inspection",
+    "targetRecord": "QC-BCH-2602-B",
+    "ipAddress": "10.24.8.14",
+    "timestamp": "2026-02-22 10:08",
+    "status": "Success"
+  },
+  {
+    "id": "ALOG-002",
+    "actor": "Rakesh Verma",
+    "module": "Inventory — GRN",
+    "action": "Verified Inbound Receipt",
+    "targetRecord": "GRN-RPR-2026-01",
+    "ipAddress": "10.24.8.31",
+    "timestamp": "2026-02-21 17:42",
+    "status": "Success"
+  },
+  {
+    "id": "ALOG-003",
+    "actor": "Neha Kapoor",
+    "module": "CRM — Support Tickets",
+    "action": "Opened Packaging Claim",
+    "targetRecord": "TKT-2026-101",
+    "ipAddress": "10.24.8.52",
+    "timestamp": "2026-02-21 15:19",
+    "status": "Success"
+  },
+  {
+    "id": "ALOG-004",
+    "actor": "Kunal Mehta",
+    "module": "PMS — Milestones",
+    "action": "Updated Milestone Progress",
+    "targetRecord": "MLS-002",
+    "ipAddress": "10.24.8.19",
+    "timestamp": "2026-02-20 14:05",
+    "status": "Success"
+  }
+]

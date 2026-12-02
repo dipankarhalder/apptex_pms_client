@@ -1,0 +1,35 @@
+[
+  {
+    "id": "TAX-001",
+    "employeeId": "EMP001",
+    "employeeName": "Rahul Sharma",
+    "pan": "ABCPS1234K",
+    "regime": "New Regime",
+    "taxableIncome": 420000,
+    "tdsDeducted": 0,
+    "professionalTax": 2400,
+    "status": "Filed"
+  },
+  {
+    "id": "TAX-002",
+    "employeeId": "EMP002",
+    "employeeName": "Priya Patel",
+    "pan": "DEFPP5678M",
+    "regime": "Old Regime",
+    "taxableIncome": 390000,
+    "tdsDeducted": 0,
+    "professionalTax": 2400,
+    "status": "Filed"
+  },
+  {
+    "id": "TAX-003",
+    "employeeId": "EMP004",
+    "employeeName": "Anjali Kumar",
+    "pan": "GHIPK9012R",
+    "regime": "New Regime",
+    "taxableIncome": 888000,
+    "tdsDeducted": 38400,
+    "professionalTax": 2400,
+    "status": "Pending"
+  }
+]

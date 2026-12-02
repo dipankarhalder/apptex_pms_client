@@ -1,0 +1,38 @@
+[
+  {
+    "id": "DSP-001",
+    "challanNumber": "DC-RPR-2026-101",
+    "soNumber": "SO-2026-101",
+    "customerName": "Patel Infrastructure Group",
+    "productName": "Ordinary Portland Cement (OPC 43)",
+    "dispatchedQty": "2,000 MT",
+    "warehouse": "Raipur Central Distribution Warehouse",
+    "vehicleNumber": "CG-04-JC-8841",
+    "dispatchDate": "2026-02-21",
+    "status": "Dispatched"
+  },
+  {
+    "id": "DSP-002",
+    "challanNumber": "DC-AMD-2026-102",
+    "soNumber": "SO-2026-103",
+    "customerName": "Urban Projects Ltd",
+    "productName": "PPC Cement",
+    "dispatchedQty": "350 MT",
+    "warehouse": "Ahmedabad Regional Distribution Hub",
+    "vehicleNumber": "GJ-01-HT-4420",
+    "dispatchDate": "2026-02-20",
+    "status": "Delivered"
+  },
+  {
+    "id": "DSP-003",
+    "challanNumber": "DC-VAD-2026-103",
+    "soNumber": "SO-2026-102",
+    "customerName": "Mega Constructions",
+    "productName": "PPC Cement (50kg Bags)",
+    "dispatchedQty": "1,200 MT",
+    "warehouse": "Vadodara Fulfillment Warehouse",
+    "vehicleNumber": "GJ-06-BX-1934",
+    "dispatchDate": "2026-02-25",
+    "status": "Loading"
+  }
+]
